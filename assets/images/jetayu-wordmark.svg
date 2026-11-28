@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 96" fill="none" role="img" aria-label="JETAYU Custom Aerospace Wordmark">
+  <defs>
+    <!-- Machined Liquid-Titanium Brushed Metal Gradient -->
+    <linearGradient id="jetMetal" x1="0" y1="6" x2="0" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="36%" stop-color="#e5edf6"/>
+      <stop offset="56%" stop-color="#b6c4d6"/>
+      <stop offset="82%" stop-color="#d4dee9"/>
+      <stop offset="100%" stop-color="#7c8ca1"/>
+    </linearGradient>
+
+    <!-- Subtle Cyan Avionics Accent -->
+    <linearGradient id="jetCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#00e5ff"/>
+    </linearGradient>
+
+    <!-- Top Edge Precision Bevel Stroke -->
+    <linearGradient id="jetBevel" x1="0" y1="0" x2="780" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bespoke Forward-Raked Aerospace Letterforms: J E T A Y U -->
+  <g transform="skewX(-11) translate(18, 0)">
+    <!-- J: Supersonic flat-swept foot + sharp vertical pylon + intake chamfer -->
+    <path d="M 86 12 H 112 L 104 82 L 90 82 L 16 82 L 26 65 H 82 L 88 12 Z" fill="url(#jetMetal)" stroke="url(#jetBevel)" stroke-width="0.9"/>
+    <!-- Precision cyan speed pip at J tip -->
+    <polygon points="2,82 12,82 22,65 12,65" fill="url(#jetCyan)"/>
+
+    <!-- E: Split airfoil horizontal bars + detached intake spine -->
+    <polygon points="142,12 228,12 218,28 140,28" fill="url(#jetMetal)"/>
+    <polygon points="138,40 212,40 204,54 136,54" fill="url(#jetMetal)"/>
+    <polygon points="134,66 226,66 216,82 132,82" fill="url(#jetMetal)"/>
+    <polygon points="130,32 148,32 142,62 124,62" fill="url(#jetMetal)" opacity="0.9"/>
+
+    <!-- T: Swept delta wing crossbar + split aerodynamic pylon -->
+    <polygon points="246,12 350,12 340,28 238,28" fill="url(#jetMetal)"/>
+    <polygon points="286,33 306,33 300,82 280,82" fill="url(#jetMetal)"/>
+
+    <!-- A: Stealth delta-wing apex with internal chevron thrust slot -->
+    <path d="M 412 12 H 434 L 468 82 H 446 L 422 31 L 390 82 H 368 L 412 12 Z" fill="url(#jetMetal)"/>
+    <!-- Internal aerodynamic chevron bar -->
+    <polygon points="402,55 438,55 445,68 394,68" fill="url(#jetCyan)" opacity="0.88"/>
+
+    <!-- Y: Twin 34-degree canted V-tail arms converging into rudder stem -->
+    <polygon points="486,12 510,12 536,46 566,12 590,12 547,57 544,82 522,82 525,57" fill="url(#jetMetal)"/>
+
+    <!-- U: Twin ducted-pod sidewalls + chamfered nacelle base -->
+    <path d="M 616 12 H 638 L 631 65 H 682 L 689 12 H 711 L 702 72 L 690 82 H 622 L 610 72 L 616 12 Z" fill="url(#jetMetal)"/>
+  </g>
+
+  <!-- Subtle Engineering Baseline Rule & Datum Ticks -->
+  <line x1="6" y1="92" x2="732" y2="92" stroke="#94a3b8" stroke-opacity="0.22" stroke-width="1"/>
+  <rect x="6" y="90" width="38" height="3" fill="url(#jetCyan)"/>
+  <rect x="706" y="90" width="26" height="3" fill="#e2e8f0" opacity="0.5"/>
+</svg>

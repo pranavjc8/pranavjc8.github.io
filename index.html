@@ -1,598 +1,915 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>JC AEROSPACE | Advanced Architecture</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JC Aerospace | Jetayu Hybrid-eVTOL UAV &amp; Pã1 Ducted Propulsion — Bengaluru, India</title>
+  <meta name="description" content="JC Aerospace Private Limited engineers the Jetayu Hybrid-eVTOL unmanned aerial platform featuring vectored Pã1 ducted propulsion, solid CVPM variable-pitch rotors, and kinetic energy regeneration for defense and high-altitude logistics.">
+  <meta name="keywords" content="JC Aerospace, Jetayu, Hybrid-eVTOL, eVTOL India, Bengaluru aerospace startup, ducted fan UAV, Pã1 propulsion pod, variable pitch rotor, high-altitude logistics UAV, defense drone India">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#05070a">
+  <link rel="canonical" href="https://jcaerospace.in/">
 
-    <style>
-        :root {
-            --bg-base: #030407;
-            --border-tech: rgba(30, 41, 59, 0.6);
-            --cyan-glow: #00E5FF;
-            --cyan-dim: rgba(0, 229, 255, 0.15);
-            --text-muted: #94A3B8;
-        }
-        
-        body {
-            background-color: var(--bg-base);
-            color: #E2E8F0;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            width: 100%;
-        }
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/jc-emblem.png">
 
-        .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+  <!-- Open Graph / LinkedIn / WhatsApp Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JC Aerospace Private Limited">
+  <meta property="og:url" content="https://jcaerospace.in/">
+  <meta property="og:title" content="JC Aerospace | Jetayu Hybrid-eVTOL Platform">
+  <meta property="og:description" content="Next-generation Hybrid-eVTOL UAV architecture with four vectored Pã1 ducted pods, solid collective-pitch rotors, Golden-Hour flight transition, and interactive 3D Flight Profile Lab.">
+  <meta property="og:image" content="https://jcaerospace.in/assets/images/jetayu-hero-poster.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Jetayu carbon-fiber Hybrid-eVTOL aircraft by JC Aerospace in a dark hangar studio">
 
-        .tactical-grid {
-            background-size: 100px 100px;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-        }
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JC Aerospace | Jetayu Hybrid-eVTOL Platform">
+  <meta name="twitter:description" content="Explore the interactive 3D Jetayu Hybrid-eVTOL with vectored Pã1 ducted propulsion and solid variable-pitch rotors.">
+  <meta name="twitter:image" content="https://jcaerospace.in/assets/images/jetayu-hero-poster.jpg">
 
-        .glass-panel {
-            background: rgba(10, 13, 20, 0.4);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border-tech);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-            position: relative;
-        }
-        
-        .glass-panel::before, .glass-panel::after {
-            content: '';
-            position: absolute;
-            width: 8px;
-            height: 8px;
-            border-color: var(--cyan-glow);
-            border-style: solid;
-            opacity: 0.5;
-            transition: opacity 0.3s;
-        }
-        .glass-panel::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
-        .glass-panel::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
-        .glass-panel:hover::before, .glass-panel:hover::after { opacity: 1; }
+  <!-- Structured Data (JSON-LD) for Google Rich Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://jcaerospace.in/#organization",
+        "name": "JC Aerospace Private Limited",
+        "alternateName": "JC Aerospace",
+        "url": "https://jcaerospace.in/",
+        "logo": "https://jcaerospace.in/assets/images/jc-emblem.png",
+        "email": "pranav@jcaerospace.in",
+        "telephone": "+91-86607-34236",
+        "foundingDate": "2026-05-14",
+        "identifier": "U30300KA2026PTC220821",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bengaluru",
+          "addressRegion": "Karnataka",
+          "addressCountry": "IN"
+        },
+        "description": "Indian aerospace engineering company developing the Jetayu Hybrid-eVTOL unmanned aerial platform and Pã1 ducted propulsion architecture."
+      },
+      {
+        "@type": "Product",
+        "@id": "https://jcaerospace.in/#jetayu",
+        "name": "Jetayu Hybrid-eVTOL Platform",
+        "brand": { "@id": "https://jcaerospace.in/#organization" },
+        "manufacturer": { "@id": "https://jcaerospace.in/#organization" },
+        "category": "Unmanned Aerial Vehicle / Hybrid-eVTOL",
+        "image": "https://jcaerospace.in/assets/images/jetayu-hero-poster.jpg",
+        "description": "Vectored-thrust Hybrid-eVTOL UAV utilizing four counter-rotating Pã1 ducted propulsion pods, solid variable-pitch 5-blade rotors, and in-flight kinetic regeneration for defense and high-altitude logistics."
+      }
+    ]
+  }
+  </script>
 
-        .glass-btn {
-            background: rgba(10, 13, 20, 0.5);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(0, 229, 255, 0.3);
-            color: var(--cyan-glow);
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .glass-btn:hover {
-            background: rgba(0, 229, 255, 0.15);
-            border-color: var(--cyan-glow);
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
-            color: #ffffff;
-        }
+  <!-- Aerospace Engineering Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
 
-        #side-menu {
-            position: fixed;
-            top: 0; right: -100%;
-            width: 300px; max-width: 100vw;
-            height: 100vh;
-            z-index: 100;
-            transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-            background: rgba(5, 7, 12, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-left: 1px solid var(--border-tech);
-            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-        }
-        #side-menu.open { right: 0; }
-        
-        #menu-overlay {
-            position: fixed; inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 99;
-            opacity: 0; pointer-events: none;
-            transition: opacity 0.3s;
-        }
-        #menu-overlay.open { opacity: 1; pointer-events: auto; }
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 
-        .video-controls-glass {
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 50px;
-            padding: 0.5rem 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-        }
-
-        .icon-btn {
-            color: white;
-            opacity: 0.7;
-            transition: all 0.2s;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-        }
-        .icon-btn:hover {
-            opacity: 1;
-            color: var(--cyan-glow);
-            transform: scale(1.1);
-        }
-
-        .tab-content { display: none; }
-        .tab-content.active { display: block; animation: interfaceReveal 0.4s ease-out forwards; }
-
-        .image-contain-wrapper {
-            width: 100%; height: 100%;
-            display: flex; align-items: center; justify-content: center;
-            background-color: rgba(0,0,0,0.5);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border-tech);
-            border-radius: 4px;
-            padding: 1rem;
-            position: relative;
-        }
-        .image-contain-wrapper img, .image-contain-wrapper video {
-            width: 100%; height: 100%;
-            object-fit: contain; 
-            filter: contrast(1.05) saturate(1.1); 
-        }
-
-        @keyframes interfaceReveal {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .bg-fixed-map {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background-image: url('https://i.ibb.co/QjztjhtL/BG.jpg');
-            background-size: cover; background-position: center;
-            z-index: -2;
-        }
-        .bg-overlay {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(2, 6, 12, 0.88); z-index: -1;
-        }
-
-        .unlocked #lock-screen {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-    </style>
+  <!-- Three.js ES Module Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
-    <div class="bg-fixed-map"></div>
-    <div class="bg-overlay"></div>
-    <div class="tactical-grid"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="cad-backdrop" aria-hidden="true"></div>
 
-    <header class="fixed top-0 left-0 right-0 z-50 glass-panel border-b-0 border-x-0" style="border-radius: 0;">
-        <div class="flex items-center w-full py-2 pr-2 md:pr-4">
-            
-            <a href="#hero" class="flex items-center px-2 md:px-4 shrink-0 cursor-pointer">
-                <img src="https://i.ibb.co/HpMrrG36/1775722129576.png" alt="JC Aerospace Logo" class="h-10 md:h-12 lg:h-14 w-auto object-contain">
-            </a>
-            
-            <div class="flex-1 px-2 md:px-4 h-10 md:h-12 lg:h-14 flex items-center justify-center">
-                <!-- Changed to object-contain so the text isn't cut off -->
-                <img src="https://i.ibb.co/HLgHBC3k/Screenshot-2026-07-14-145357-edited.png" alt="Header Strip" class="w-full h-full object-contain rounded opacity-90">
-            </div>
+  <!-- =====================================================================
+       PRECISION AEROSPACE NAVIGATION BAR (JET EMBLEM + STYLISH JC MONOGRAM)
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-link" aria-label="JC Aerospace Home">
+        <img src="assets/images/jc-emblem.png" alt="JC Aerospace Metallic Jet Emblem" class="brand-emblem" width="40" height="40">
+        <span class="brand-lockup">
+          <span class="brand-jc-row">
+            <img src="assets/images/jc-monogram.svg" alt="JC" class="brand-jc-svg" width="69" height="21">
+            <span class="brand-aero-word">AEROSPACE</span>
+          </span>
+          <span class="brand-sub">BENGALURU // HYBRID-eVTOL SYSTEMS</span>
+        </span>
+      </a>
 
-            <div class="shrink-0 flex items-center">
-                <button onclick="toggleMenu()" class="glass-btn p-2 rounded w-10 h-10 md:w-12 md:h-12" aria-label="Menu">
-                    <svg class="w-6 h-6 md:w-7 md:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-            </div>
-            
-        </div>
-    </header>
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#flight-profile">3D Flight Lab</a>
+        <a href="#applications">Missions</a>
+        <a href="#subsystems">Telemetry</a>
+        <a href="#arena">JC Arena</a>
+        <a href="#contact">Organization</a>
+      </nav>
 
-    <div id="menu-overlay" onclick="toggleMenu()"></div>
-    <nav id="side-menu">
-        <div class="flex justify-between items-center mb-10 border-b border-gray-800 pb-4">
-            <span class="font-mono-tech text-cyan-400 text-sm tracking-widest uppercase">Navigation</span>
-            <button onclick="toggleMenu()" class="text-gray-400 hover:text-white transition">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
-        </div>
-        <div class="flex flex-col space-y-6 font-mono-tech text-sm tracking-[0.15em] uppercase">
-            <!-- Updated Menu Items -->
-            <a href="#flight-profile" onclick="toggleMenu()" class="text-gray-300 hover:text-cyan-400 transition flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-cyan-900"></span> Flight Profile Jetayu - MK4</a>
-            <a href="#applications" onclick="toggleMenu()" class="text-gray-300 hover:text-cyan-400 transition flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-cyan-900"></span> Applications</a>
-            <a href="#subsystems" onclick="toggleMenu()" class="text-gray-300 hover:text-cyan-400 transition flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-cyan-900"></span> Telemetry</a>
-            <a href="#arena" onclick="toggleMenu()" class="text-gray-300 hover:text-cyan-400 transition flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-cyan-900"></span> JC ARENA</a>
-            <a href="#contact" onclick="toggleMenu()" class="text-gray-300 hover:text-cyan-400 transition flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-cyan-900"></span> Contact</a>
-        </div>
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-outline btn-sm nav-cta">Technical Brief</a>
+        <button type="button" class="menu-toggle" onclick="toggleDrawer()" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Drawer -->
+  <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <span class="mono" style="font-size:0.72rem; letter-spacing:0.18em; color:var(--accent-cyan);">SYSTEM NAVIGATION</span>
+      <button type="button" class="menu-toggle" onclick="toggleDrawer(false)" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#hero" onclick="toggleDrawer(false)"><span class="idx">00</span> VTOL Reveal</a>
+      <a href="#flight-profile" onclick="toggleDrawer(false)"><span class="idx">01</span> 3D Flight Lab</a>
+      <a href="#applications" onclick="toggleDrawer(false)"><span class="idx">02</span> Mission Envelope</a>
+      <a href="#subsystems" onclick="toggleDrawer(false)"><span class="idx">03</span> Engineering Vault</a>
+      <a href="#arena" onclick="toggleDrawer(false)"><span class="idx">04</span> JC Arena</a>
+      <a href="#contact" onclick="toggleDrawer(false)"><span class="idx">05</span> Organization &amp; Inquiry</a>
     </nav>
+  </aside>
 
-    <main id="hero" class="relative z-10 pt-28 md:pt-40 pb-12 px-4 md:px-6 w-full max-w-screen-2xl mx-auto space-y-16 md:space-y-24">
-        
-        <section class="min-h-[60vh] flex flex-col justify-center items-start border-l border-gray-800 pl-4 md:pl-8 relative mt-4 md:mt-0" data-aos="fade-in">
-            <div class="absolute top-0 left-[-4px] w-2 h-8 bg-cyan-400 shadow-[0_0_15px_#00E5FF]"></div>
-            <p class="font-mono-tech text-cyan-400 text-xs md:text-sm tracking-widest mb-4">AEROSPACE DEFENSE & LOGISTICS</p>
-            <h1 class="text-4xl md:text-7xl font-bold text-white tracking-tight leading-tight mb-4">
-                THE JETAYU <br>
-                <span class="font-semibold text-cyan-400 text-2xl md:text-5xl uppercase tracking-widest block mt-2">Hybrid-eVTOL Platform</span>
+  <main id="main-content">
+
+    <!-- ===================================================================
+         HERO — CUSTOM ENGINEERED JETAYU LETTERING & VTOL HANGAR REVEAL
+         =================================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <div class="eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              AEROSPACE DEFENSE &amp; HIGH-ALTITUDE LOGISTICS
+            </div>
+            <h1 class="hero-title hero-wordmark-wrap">
+              <span class="sr-only">THE JETAYU — Vectored Hybrid-eVTOL Architecture by JC Aerospace</span>
+              <img src="assets/images/jetayu-wordmark.svg" alt="JETAYU Custom Aerospace Wordmark" class="hero-wordmark-svg" width="780" height="96">
+              <span class="sub-line">Vectored Hybrid-eVTOL Architecture</span>
             </h1>
-            
-            <!-- Asset Carousel Container -->
-            <div class="w-full h-[300px] sm:h-[400px] md:h-[600px] mt-8 image-contain-wrapper relative overflow-hidden group rounded-lg p-0 border-none bg-black">
-                
-                <!-- Asset 0: Video -->
-                <video id="hero-asset-0" class="hero-asset absolute inset-0 w-full h-full object-contain transition-opacity duration-1000 opacity-100 z-10" loop playsinline muted>
-                    <source src="https://www.dropbox.com/scl/fi/873e5uz0m2m3d6dqp9mk8/jetayu-mk8.mp4?rlkey=n097eo2yi5dici016m4l3jm67&st=4ji3yszd&raw=1" type="video/mp4">
+          </div>
+
+          <div>
+            <p class="hero-summary">
+              Engineered in Bengaluru by <strong>JC Aerospace Private Limited</strong>, Jetayu combines four counter-rotating Pã1 ducted propulsion pods, solid collective-pitch rotors, and swept fixed-wing aerodynamics to transition seamlessly from vertical takeoff to high-efficiency forward cruise.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#flight-lab" class="btn btn-primary" data-launch-3d>Launch 3D Flight Lab ↓</a>
+              <a href="#contact" class="btn btn-outline">Request Technical Dossier</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hangar Cinema Video (Video 2: Dark Reveal + 0° -> -90° VTOL Takeoff) -->
+        <div class="cinema-frame">
+          <video
+            id="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="assets/images/jetayu-hero-poster.jpg"
+            data-poster="assets/images/jetayu-hero-poster.jpg"
+            aria-label="Jetayu Hybrid-eVTOL Cycles cinema reveal and vertical takeoff transition sequence"
+          >
+            <source src="assets/videos/jetayu-vtol-intro.mp4" data-src="assets/videos/jetayu-vtol-intro.mp4" type="video/mp4">
+          </video>
+
+          <div class="cinema-vignette" aria-hidden="true"></div>
+
+          <div class="cinema-hud-top">
+            <span class="hud-tag">JETAYU // VTOL LIFTOFF</span>
+            <span class="hud-tag">2×2 CARBON AIRFRAME</span>
+          </div>
+
+          <div class="cinema-controls">
+            <div class="cinema-phase-readout" aria-live="polite">
+              <span id="video-phase-code" class="phase-code">01 / AIRFRAME</span>
+              <span id="video-phase-label">2×2 Twill Carbon Nose Spear &amp; Stealth Fairing</span>
+            </div>
+
+            <div class="cinema-btn-group">
+              <button type="button" id="hero-play-btn" class="ctrl-icon-btn">Pause</button>
+              <button type="button" id="hero-mute-btn" class="ctrl-icon-btn">Unmute</button>
+              <button type="button" id="hero-fs-btn" class="ctrl-icon-btn">Fullscreen</button>
+            </div>
+          </div>
+
+          <div class="cinema-progress" aria-hidden="true">
+            <div id="cinema-progress-fill" class="cinema-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Key Engineering Specification Bar -->
+        <div class="spec-strip">
+          <div class="spec-cell">
+            <div class="spec-label">Propulsion Architecture</div>
+            <div class="spec-value">4× Pã1 Ducted Pods</div>
+            <div class="spec-note">Ø651 mm carbon nacelles · 0° to -90° tilt</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-label">Rotor Control</div>
+            <div class="spec-value">Solid 5-Blade CVPM</div>
+            <div class="spec-note">15°–38° collective pitch · counter-rotating</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-label">Demonstrator / Scale</div>
+            <div class="spec-value">35 kg → 150 kg</div>
+            <div class="spec-note">MK4/MK5 testbed to heavy-lift logistics</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-label">Energy Architecture</div>
+            <div class="spec-value">Hybrid + APU Regen</div>
+            <div class="spec-note">16S silicon-anode pack &amp; cruise recovery</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 01 — INTERACTIVE 3D FLIGHT PROFILE LAB
+         =================================================================== -->
+    <section id="flight-profile" class="section-block">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:24px;">
+          <div class="section-kicker">
+            <span class="sec-num">01</span>
+            FLIGHT PROFILE // JETAYU
+          </div>
+          <h2 class="section-title">Interactive 3D Flight Control</h2>
+        </div>
+
+        <!-- Interactive 3D Flight Profile Lab -->
+        <div id="flight-lab" class="lab-grid">
+          <!-- Interactive Three.js WebGL Hangar Stage -->
+          <div class="viewport-shell">
+            <div id="viewer-loader" class="viewer-loader">
+              <div class="loader-bar-track">
+                <div id="loader-bar-fill" class="loader-bar-fill"></div>
+              </div>
+              <div id="loader-text" class="loader-text">Initializing 3D Hangar...</div>
+            </div>
+
+            <div class="vp-hud-top">
+              <div class="vp-camera-bar" role="group" aria-label="Camera Presets">
+                <button type="button" class="cam-pill active" data-cam-preset="hero">3/4 Hangar</button>
+                <button type="button" class="cam-pill" data-cam-preset="pod">Duct Close-Up</button>
+                <button type="button" class="cam-pill" data-cam-preset="top">Top Plan</button>
+                <button type="button" class="cam-pill" data-cam-preset="side">Side Profile</button>
+                <button type="button" class="cam-pill" id="btn-toggle-spin">Freeze Rotors</button>
+              </div>
+            </div>
+
+            <div id="jetayu-canvas-wrap" aria-label="Interactive 3D Jetayu aircraft viewer"></div>
+
+            <div class="vp-hud-bottom">
+              <div class="interaction-hint">
+                <strong>DRAG</strong> Orbit · <strong>SCROLL</strong> Zoom · <strong>CLICK POD</strong> Tilt Mode · <strong>CLICK ROTOR</strong> Blade Pitch
+              </div>
+              <div id="part-toast" class="part-toast" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Synchronized Avionics Control & Telemetry Panel -->
+          <aside class="avionics-panel" aria-label="Flight Mode Controls and Telemetry">
+            <div>
+              <div class="panel-block-title">
+                <span>Flight Regime Select</span>
+                <span>4× SYNC PIVOTS</span>
+              </div>
+              <div class="mode-grid">
+                <button type="button" class="mode-btn active" data-flight-mode="0">
+                  <span class="m-title">01 · Cruise</span>
+                  <span class="m-sub">0° Tilt · 30° Pitch</span>
+                </button>
+                <button type="button" class="mode-btn" data-flight-mode="1">
+                  <span class="m-title">02 · Transition</span>
+                  <span class="m-sub">-45° Tilt · 22° Pitch</span>
+                </button>
+                <button type="button" class="mode-btn" data-flight-mode="2">
+                  <span class="m-title">03 · VTOL Hover</span>
+                  <span class="m-sub">-90° Tilt · 15° Pitch</span>
+                </button>
+                <button type="button" class="mode-btn" data-flight-mode="3">
+                  <span class="m-title">04 · Regen Glide</span>
+                  <span class="m-sub">0° Tilt · 38° Pitch</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Continuous Flight Vector Slider -->
+            <div class="slider-row">
+              <div class="slider-header">
+                <label for="pod-tilt-slider" class="lbl">Pod Vector Scrub (Cruise → Hover)</label>
+                <span id="val-pod-tilt" class="val">0.0°</span>
+              </div>
+              <input id="pod-tilt-slider" class="eng-slider" type="range" min="0" max="90" step="1" value="0">
+            </div>
+
+            <!-- Solid CVPM Collective Blade Pitch Control -->
+            <div class="slider-row">
+              <div class="slider-header">
+                <label for="blade-pitch-slider" class="lbl">Solid CVPM Collective Pitch</label>
+                <span id="val-blade-pitch" class="val">30.0°</span>
+              </div>
+              <input id="blade-pitch-slider" class="eng-slider" type="range" min="15" max="38" step="1" value="30">
+              <div class="blade-preset-row">
+                <button type="button" class="pitch-chip" data-pitch-deg="15">15° Lift</button>
+                <button type="button" class="pitch-chip" data-pitch-deg="22">22° Trans</button>
+                <button type="button" class="pitch-chip active" data-pitch-deg="30">30° Cruise</button>
+                <button type="button" class="pitch-chip" data-pitch-deg="38">38° Regen</button>
+              </div>
+            </div>
+
+            <!-- Live Tabular Telemetry -->
+            <div>
+              <div class="panel-block-title">
+                <span>Live Envelope Telemetry</span>
+                <span>35 KG TESTBED</span>
+              </div>
+              <div class="telemetry-grid">
+                <div class="telem-box">
+                  <div class="telem-k">Pod Tilt</div>
+                  <div id="telem-tilt" class="telem-v">0°</div>
+                </div>
+                <div class="telem-box">
+                  <div class="telem-k">Blade Pitch</div>
+                  <div id="telem-pitch" class="telem-v">30°</div>
+                </div>
+                <div class="telem-box">
+                  <div class="telem-k">Est. Airspeed</div>
+                  <div id="telem-airspeed" class="telem-v">95 km/h</div>
+                </div>
+                <div class="telem-box">
+                  <div class="telem-k">Flight Regime</div>
+                  <div id="telem-regime" class="telem-v" style="color:var(--accent-cyan);">CRUISE</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Aerodynamic Lift Handover Bar -->
+            <div class="lift-split">
+              <div class="lift-legend">
+                <span id="lift-rotor-pct">Pã1 Duct Lift: 8%</span>
+                <span id="lift-wing-pct">Main Wing Lift: 92%</span>
+              </div>
+              <div class="lift-bar" role="presentation">
+                <div id="lift-rotor-bar" class="lift-rotor" style="width:8%;"></div>
+                <div id="lift-wing-bar" class="lift-wing" style="width:92%;"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Engineering Trade-off Comparison Matrix -->
+        <div class="matrix-grid">
+          <div class="matrix-col">
+            <h3 class="matrix-heading" style="color:var(--text-secondary);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+              Conventional Multi-Rotor Limitations
+            </h3>
+            <div class="matrix-list">
+              <div class="matrix-item">
+                <h4>Energy &amp; Endurance Ceiling</h4>
+                <p>Pure battery quadcopters suffer severe range and hover-power penalties under heavy payloads and high-altitude thin air.</p>
+              </div>
+              <div class="matrix-item">
+                <h4>Exposed Rotor &amp; FOD Vulnerability</h4>
+                <p>Unshrouded propellers present personnel hazards during tactical loading and high susceptibility to debris strikes.</p>
+              </div>
+              <div class="matrix-item">
+                <h4>High Acoustic Signature</h4>
+                <p>Open blade-tip vortices radiate intense tonal noise, compromising low-observable defense and urban utility operations.</p>
+              </div>
+              <div class="matrix-item">
+                <h4>Aerodynamic Cruise Drag</h4>
+                <p>Multi-rotors fight parasite drag without fixed wings, burning continuous lift energy throughout forward flight.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="matrix-col highlight">
+            <h3 class="matrix-heading" style="color:var(--accent-cyan);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Jetayu Engineering Innovations
+            </h3>
+            <div class="matrix-list">
+              <div class="matrix-item">
+                <h4>APU &amp; Windmill Regeneration</h4>
+                <p>Hybrid power architecture with in-flight kinetic energy regeneration during cruise and descent phases maximizes endurance.</p>
+              </div>
+              <div class="matrix-item">
+                <h4>Ducted Pã1 Propulsion Redundancy</h4>
+                <p>Four shrouded Coanda-augmented pods with combined electric and fluidic redundancy protect rotors and survive contested missions.</p>
+              </div>
+              <div class="matrix-item">
+                <h4>Aero-Acoustic Suppression</h4>
+                <p>Internal ducted shrouds, acoustic liners, and solid variable-pitch 5-blade rotors suppress tip vortices and tonal noise.</p>
+              </div>
+              <div class="matrix-item">
+                <h4>Vectored Wing-Borne Transition</h4>
+                <p>Staggered rotary wing-arms vector smoothly from -90° VTOL hover into clean 0° fixed-wing cruise for long-range efficiency.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 02 — OPERATIONAL MISSION ENVELOPE & SCALING ROADMAP
+         =================================================================== -->
+    <section id="applications" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">
+            <span class="sec-num">02</span>
+            OPERATIONAL CAPABILITY &amp; SCALING PATH
+          </div>
+          <h2 class="section-title">Mission Envelope &amp; Heavy-Lift Applications</h2>
+          <p class="section-desc">
+            Our aerodynamics and Pã1 vectored propulsion are validated on the <strong>35 kg MK4/MK5 flight demonstrator</strong> and engineered to scale cleanly into the <strong>150 kg payload production logistics platform</strong> for extreme-environment deployment.
+          </p>
+        </div>
+
+        <!-- Clear Demonstrator -> Production Scaling Strip -->
+        <div class="roadmap-banner">
+          <div class="tier-card active-tier">
+            <span class="tier-tag">ACTIVE HARDWARE · FLIGHT DEMONSTRATOR</span>
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; text-transform:uppercase; color:#ffffff;">Jetayu MK4 / MK5 Subscale Testbed</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary);">Full-featured carbon-fiber demonstrator validating Pã1 ducted Coanda propulsion, solid CVPM blade pitch actuation, and autonomous VTOL-to-cruise transition dynamics.</p>
+            <div class="tier-specs">
+              <span><strong>35 kg</strong> MTOW</span>
+              <span><strong>4× Ø460 mm</strong> Rotors</span>
+              <span><strong>~95 km/h</strong> Cruise</span>
+              <span><strong>~5 kW</strong> Hover Power</span>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <span class="tier-tag">PRODUCTION TARGET · HEAVY LOGISTICS</span>
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; text-transform:uppercase; color:#ffffff;">Jetayu Heavy-Lift Utility Architecture</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary);">Scaled autonomous cargo eVTOL designed for Himalayan high-altitude resupply, offshore energy logistics, and rapid disaster-zone precision delivery.</p>
+            <div class="tier-specs">
+              <span><strong>150 kg</strong> Target Payload</span>
+              <span><strong>18,000 ft</strong> Service Ceiling</span>
+              <span><strong>-40°C</strong> Cold-Soak Envelope</span>
+              <span><strong>Hybrid</strong> APU Extended Range</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Core Operational Mission Profiles -->
+        <div class="mission-grid">
+          <article class="mission-card">
+            <div>
+              <div class="mission-code">MISSION 01 // TACTICAL CARGO</div>
+              <h3>Remote Slung-Load Logistics</h3>
+              <p>Precision external slung-loading across roadless mountainous terrain without runways or forward landing pads.</p>
+            </div>
+            <div class="mission-metrics">
+              <span class="metric-chip">Up to 150 kg</span>
+              <span class="metric-chip">15,000 ft MSL</span>
+            </div>
+          </article>
+
+          <article class="mission-card">
+            <div>
+              <div class="mission-code">MISSION 02 // HIGH-ALTITUDE</div>
+              <h3>Low-Density Altitude Resupply</h3>
+              <p>Autonomous forward-post cargo transport engineered for thin mountain air and sub-zero thermal operating conditions.</p>
+            </div>
+            <div class="mission-metrics">
+              <span class="metric-chip">Up to 18,000 ft</span>
+              <span class="metric-chip">-40°C Rated</span>
+            </div>
+          </article>
+
+          <article class="mission-card">
+            <div>
+              <div class="mission-code">MISSION 03 // MARITIME</div>
+              <h3>Offshore Utility Support</h3>
+              <p>Direct deck-to-platform critical spare delivery for offshore wind turbines, rigs, and maritime vessels with shrouded rotor safety.</p>
+            </div>
+            <div class="mission-metrics">
+              <span class="metric-chip">150 kg Max Load</span>
+              <span class="metric-chip">Shrouded Safety</span>
+            </div>
+          </article>
+
+          <article class="mission-card">
+            <div>
+              <div class="mission-code">MISSION 04 // HUMANITARIAN</div>
+              <h3>Disaster Relief Air-Drop</h3>
+              <p>Rapid vertical launch and precision delivery of emergency medical kits, water, and communications gear into cut-off zones.</p>
+            </div>
+            <div class="mission-metrics">
+              <span class="metric-chip">Runway-Free VTOL</span>
+              <span class="metric-chip">Rapid Dispatch</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 03 — SUBSYSTEM TELEMETRY (FULL-FRAME FIT + ZOOM LIGHTBOX)
+         =================================================================== -->
+    <section id="subsystems" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">
+            <span class="sec-num">03</span>
+            ENGINEERING DATA VAULT
+          </div>
+          <h2 class="section-title">Subsystem Telemetry &amp; Architecture</h2>
+          <p class="section-desc">
+            Detailed internal schematics, mixed-flow compressor specifications, and energy-core architecture are available to verified partners and engineering reviewers. Click any schematic to inspect full-screen.
+          </p>
+        </div>
+
+        <div id="secure-container" class="secure-shell">
+          <div id="lock-screen" class="lock-screen">
+            <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <h3 class="mono" style="font-size:1.05rem; letter-spacing:0.2em; text-transform:uppercase; color:#ffffff;">Restricted Engineering Vault</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary); max-width:440px; margin-top:8px;">
+              Enter your partner clearance code to view full-frame subsystem schematics, or request review access below.
+            </p>
+            <form id="clearance-form" class="lock-form">
+              <label for="clearance-code" class="skip-link">Clearance Code</label>
+              <input id="clearance-code" type="password" class="eng-input" placeholder="ENTER CLEARANCE CODE" autocomplete="off">
+              <button type="submit" class="btn btn-accent">Decrypt</button>
+            </form>
+            <p id="lock-error" class="lock-error" role="alert">ACCESS DENIED — INVALID CLEARANCE CODE.</p>
+          </div>
+
+          <div class="subsystems-inner">
+            <div class="sub-tabs" role="tablist" aria-label="Subsystem Specifications">
+              <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-tab="tab-architecture">Architecture</button>
+              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-goldenhour">Golden-Hour Flight</button>
+              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-3view">3-View Blueprint</button>
+              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-compressor">Compressor</button>
+              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-pa1">Pã1 DCFPS</button>
+              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-propeller">Propeller</button>
+              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-wings">Morphing Wings</button>
+              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-energy">Energy Core</button>
+            </div>
+
+            <div id="tab-architecture" class="sub-pane active" role="tabpanel">
+              <div class="sub-visual">
+                <div class="sub-visual-tools">
+                  <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
+                  <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
+                </div>
+                <img src="assets/images/telemetry/architecture.webp" data-src="assets/images/telemetry/architecture.webp" alt="Jetayu hybrid-eVTOL internal cross-section architecture schematic (2.7K HD)" loading="lazy" width="2760" height="1504">
+              </div>
+              <div class="sub-copy">
+                <h3>Internal Airframe Architecture</h3>
+                <p>Complete structural cross-section outlining the forward EO/IR chin bay, dual carbon spar bulkheads at front and rear pod stations, central energy bay, and rear thermal management ducting.</p>
+              </div>
+            </div>
+
+            <!-- Moved inside Encrypted Vault: Golden-Hour Coastal Sunrise Flight Video -->
+            <div id="tab-goldenhour" class="sub-pane" role="tabpanel">
+              <div class="cinema-frame golden-frame">
+                <video
+                  id="goldenhour-video"
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  poster="assets/images/jetayu-goldenhour-poster.jpg"
+                  data-poster="assets/images/jetayu-goldenhour-poster.jpg"
+                  aria-label="Jetayu Hybrid-eVTOL Golden-Hour coastal sunrise vertical takeoff and mid-air transition to horizontal cruise flight"
+                >
+                  <source src="assets/videos/jetayu-goldenhour-flight.mp4" data-src="assets/videos/jetayu-goldenhour-flight.mp4" type="video/mp4">
                 </video>
-                
-                <!-- Asset 1: 2D Image -->
-                <img id="hero-asset-1" src="https://i.ibb.co/LDhX4kBB/2d-image.jpg" alt="2D Image" class="hero-asset absolute inset-0 w-full h-full object-contain transition-opacity duration-1000 opacity-0 z-10 pointer-events-none">
-                
-                <!-- Asset 2: Spectrum -->
-                <img id="hero-asset-2" src="https://i.ibb.co/S7KmfZBy/spectrum-edited.png" alt="Spectrum Analysis" class="hero-asset absolute inset-0 w-full h-full object-contain transition-opacity duration-1000 opacity-0 z-10 pointer-events-none">
 
-                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(3,4,7,1)_100%)] z-10 pointer-events-none"></div>
-                
-                <!-- Glass Controls -->
-                <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-30 video-controls-glass">
-                    <button class="icon-btn" onclick="prevAsset()" title="Previous Asset"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg></button>
-                    <button id="play-pause-btn" class="icon-btn" onclick="togglePlay()" title="Play / Pause"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="play-icon"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></button>
-                    <button class="icon-btn" onclick="nextAsset()" title="Next Asset"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg></button>
-                </div>
-            </div>
-            <div class="w-full flex justify-between font-mono-tech text-[10px] md:text-xs text-gray-500 mt-3 uppercase">
-                <span id="hero-caption">FIG 1.0 - FLIGHT SIMULATION VIDEO</span>
-                <span class="text-cyan-400">STATUS: OPERATIONAL</span>
-            </div>
-        </section>
+                <div class="cinema-vignette" aria-hidden="true"></div>
 
-        <section id="flight-profile" data-aos="fade-up" class="w-full pt-10">
-            <div class="flex items-center gap-4 mb-8 border-b border-gray-800 pb-4">
-                <span class="text-cyan-400 font-mono-tech text-lg">01</span>
-                <h2 class="text-2xl text-white uppercase tracking-widest font-light">Flight Profile Jetayu - MK4</h2>
-            </div>
-            
-            <div class="w-full mb-10 image-contain-wrapper h-[250px] sm:h-[400px] border-cyan-900/40 p-2">
-                <img src="https://i.ibb.co/TqWNdjKx/JETAYU-FLIGHT-PROFLIE.jpg" alt="Flight Profile Overview" class="object-contain w-full h-full">
-            </div>
+                <div class="cinema-controls">
+                  <div class="cinema-phase-readout" aria-live="polite">
+                    <span id="gh-phase-code" class="phase-code">01 / SKYPORT ARMING</span>
+                    <span id="gh-phase-label">Coastal Rooftop Helipad Spool-Up &amp; Pod Initialization</span>
+                  </div>
 
-            <!-- Opposite details grid layout -->
-            <div class="grid md:grid-cols-2 gap-8 md:gap-12 w-full">
-                
-                <!-- Challenges List -->
-                <div class="space-y-6">
-                    <h3 class="font-mono-tech text-white text-sm md:text-base uppercase tracking-widest border-b border-gray-600/50 pb-2 mb-4 flex items-center gap-2">
-                        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                        Conventional Limitations
-                    </h3>
-                    
-                    <div class="glass-panel p-5 rounded border-l-2 border-l-gray-400">
-                        <h4 class="font-mono-tech text-gray-200 text-sm mb-2">Energy & Endurance</h4>
-                        <p class="text-gray-400 text-xs font-light">Limited range and heavy battery constraints limit operational viability.</p>
-                    </div>
-                    <div class="glass-panel p-5 rounded border-l-2 border-l-gray-400">
-                        <h4 class="font-mono-tech text-gray-200 text-sm mb-2">Operational Safety</h4>
-                        <p class="text-gray-400 text-xs font-light">Vulnerabilities resulting from exposed rotor blades and FOD hazards.</p>
-                    </div>
-                    <div class="glass-panel p-5 rounded border-l-2 border-l-gray-400">
-                        <h4 class="font-mono-tech text-gray-200 text-sm mb-2">Acoustic Signature</h4>
-                        <p class="text-gray-400 text-xs font-light">High-frequency noise impacts stealth operations and urban use.</p>
-                    </div>
-                    <div class="glass-panel p-5 rounded border-l-2 border-l-gray-400">
-                        <h4 class="font-mono-tech text-gray-200 text-sm mb-2">Systemic Inefficiency</h4>
-                        <p class="text-gray-400 text-xs font-light">Massive aerodynamic losses in traditional quadcopter airframes.</p>
-                    </div>
+                  <div class="cinema-btn-group">
+                    <button type="button" id="gh-play-btn" class="ctrl-icon-btn">Play</button>
+                    <button type="button" id="gh-mute-btn" class="ctrl-icon-btn">Unmute</button>
+                    <button type="button" id="gh-fs-btn" class="ctrl-icon-btn">Fullscreen</button>
+                  </div>
                 </div>
 
-                <!-- Innovations List -->
-                <div class="space-y-6">
-                    <h3 class="font-mono-tech text-cyan-400 text-sm md:text-base uppercase tracking-widest border-b border-cyan-900/50 pb-2 mb-4 flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Jetayu Innovations
-                    </h3>
-
-                    <div class="glass-panel p-5 rounded border-l-2 border-l-cyan-400">
-                        <h4 class="font-mono-tech text-cyan-400 text-sm mb-2">APU Regeneration</h4>
-                        <p class="text-gray-300 text-xs font-light">In-flight regeneration during the cruise phase to maximize endurance.</p>
-                    </div>
-                    <div class="glass-panel p-5 rounded border-l-2 border-l-cyan-400">
-                        <h4 class="font-mono-tech text-cyan-400 text-sm mb-2">Propulsion Redundancy</h4>
-                        <p class="text-gray-300 text-xs font-light">Combined electric and fluidic systems ensure mission-critical redundancy in contested airspace.</p>
-                    </div>
-                    <div class="glass-panel p-5 rounded border-l-2 border-l-cyan-400">
-                        <h4 class="font-mono-tech text-cyan-400 text-sm mb-2">Aero-Acoustics</h4>
-                        <p class="text-gray-300 text-xs font-light">Integrated acoustic liners and internal ducted architecture significantly reduce disc loading and tonal noise.</p>
-                    </div>
-                    <div class="glass-panel p-5 rounded border-l-2 border-l-cyan-400">
-                        <h4 class="font-mono-tech text-cyan-400 text-sm mb-2">Adaptive Morphing</h4>
-                        <p class="text-gray-300 text-xs font-light">Morphing wings actively adjust and stow to eliminate vertical drag during VTOL flight phases.</p>
-                    </div>
+                <div class="cinema-progress" aria-hidden="true">
+                  <div id="gh-progress-fill" class="cinema-progress-fill"></div>
                 </div>
+              </div>
+              <div class="sub-copy">
+                <h3>Golden-Hour Flight Transition Sequence</h3>
+                <p>Classified flight envelope demonstration illustrating coastal skyport vertical liftoff (-90°), mid-air rotary wing-arm vector pitchover (-45°), and clean fixed-wing sunrise cruise (0°).</p>
+              </div>
             </div>
-        </section>
 
-        <section id="applications" data-aos="fade-up" class="w-full pt-10">
-            <div class="flex items-center gap-4 mb-8 border-b border-gray-800 pb-4">
-                <span class="text-cyan-400 font-mono-tech text-lg">02</span>
-                <h2 class="text-2xl text-white uppercase tracking-widest font-light">Applications of JETAYU</h2>
-            </div>
-            
-            <div class="glass-panel p-2 md:p-6 rounded-lg w-full">
-                <div class="image-contain-wrapper h-[300px] sm:h-[400px] md:h-[600px] w-full bg-transparent border-none">
-                    <img src="https://i.ibb.co/yB62HTyF/application.jpg" alt="Applications of Jetayu" class="w-full h-full object-contain rounded">
+            <!-- Moved inside Encrypted Vault: Orthographic 3-View Engineering Blueprints -->
+            <div id="tab-3view" class="sub-pane" role="tabpanel">
+              <div class="blueprint-grid">
+                <figure class="ortho-box">
+                  <div class="ortho-meta"><span>VIEW A · PLANFORM</span><span>TOP ORTHO</span></div>
+                  <div class="ortho-img-wrap">
+                    <img src="assets/images/jetayu-ortho-top.png" data-src="assets/images/jetayu-ortho-top.png" alt="Jetayu Hybrid-eVTOL top orthographic view showing staggered front and rear Pã1 ducted pods and swept wing" loading="lazy" width="1400" height="1050">
+                  </div>
+                </figure>
+
+                <figure class="ortho-box">
+                  <div class="ortho-meta"><span>VIEW B · ELEVATION</span><span>SIDE ORTHO</span></div>
+                  <div class="ortho-img-wrap">
+                    <img src="assets/images/jetayu-ortho-side.png" data-src="assets/images/jetayu-ortho-side.png" alt="Jetayu Hybrid-eVTOL side elevation view showing blended carbon fuselage, shark canards, landing gear, and canted V-tail" loading="lazy" width="1400" height="700">
+                  </div>
+                </figure>
+
+                <figure class="ortho-box">
+                  <div class="ortho-meta"><span>VIEW C · FRONTAL</span><span>FRONT ORTHO</span></div>
+                  <div class="ortho-img-wrap">
+                    <img src="assets/images/jetayu-ortho-front.png" data-src="assets/images/jetayu-ortho-front.png" alt="Jetayu Hybrid-eVTOL frontal view showing 5-bay chin intake, staggered Pã1 ducts, and 5-blade rotors" loading="lazy" width="1400" height="700">
+                  </div>
+                </figure>
+              </div>
+
+              <div class="dims-bar" style="margin-top:4px;">
+                <div class="dim-item">
+                  <span class="dk">Pod Architecture</span>
+                  <span class="dv">4× Ø651 mm Pã1</span>
                 </div>
-
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 md:mt-8 px-2 md:px-0">
-                    <div class="glass-panel p-4 rounded bg-black/40">
-                        <h4 class="font-mono-tech text-cyan-400 text-[10px] md:text-xs mb-2 uppercase tracking-widest">Remote Lifting & Logistics</h4>
-                        <p class="text-gray-300 text-[10px] md:text-xs font-light leading-relaxed">Precision slung-loading in rugged terrain. Capable of transporting pre-fab modules up to 150 KG payloads at 15,000 FT altitudes.</p>
-                    </div>
-                    <div class="glass-panel p-4 rounded bg-black/40">
-                        <h4 class="font-mono-tech text-cyan-400 text-[10px] md:text-xs mb-2 uppercase tracking-widest">High-Altitude Logistics</h4>
-                        <p class="text-gray-300 text-[10px] md:text-xs font-light leading-relaxed">Autonomous cargo delivery in low-density altitudes. Operating up to 18,000 FT in extreme cold (-4°C), supporting loads up to 150 KG.</p>
-                    </div>
-                    <div class="glass-panel p-4 rounded bg-black/40">
-                        <h4 class="font-mono-tech text-cyan-400 text-[10px] md:text-xs mb-2 uppercase tracking-widest">Offshore Utility Support</h4>
-                        <p class="text-gray-300 text-[10px] md:text-xs font-light leading-relaxed">Critical replacement part delivery to offshore oil and wind platforms, maintaining operational continuity. Max payload of 150 KG.</p>
-                    </div>
-                    <div class="glass-panel p-4 rounded bg-black/40">
-                        <h4 class="font-mono-tech text-cyan-400 text-[10px] md:text-xs mb-2 uppercase tracking-widest">Disaster Relief Cargo Drops</h4>
-                        <p class="text-gray-300 text-[10px] md:text-xs font-light leading-relaxed">Rapid deployment of essential aid post-catastrophe, air-dropping up to 150 KG of food, water, and medical supplies into inaccessible zones.</p>
-                    </div>
+                <div class="dim-item">
+                  <span class="dk">Rotor Diameter</span>
+                  <span class="dv">Ø460 mm (5-Blade)</span>
                 </div>
-            </div>
-        </section>
-
-        <section id="subsystems" data-aos="fade-up" class="w-full pt-10">
-            <div class="flex items-center gap-4 mb-8 border-b border-gray-800 pb-4">
-                <span class="text-cyan-400 font-mono-tech text-lg">03</span>
-                <h2 class="text-2xl text-white uppercase tracking-widest font-light">Subsystem Telemetry</h2>
-            </div>
-            
-            <div id="secure-container" class="glass-panel rounded-lg relative w-full overflow-hidden min-h-[500px]">
-                <div id="lock-screen" class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-black/80 backdrop-blur-xl p-6 text-center transition-all duration-500 rounded-lg">
-                    <svg class="w-16 h-16 text-cyan-400 mb-6 drop-shadow-[0_0_15px_rgba(0,229,255,0.5)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                    <h3 class="font-mono-tech text-white text-xl tracking-[0.2em] mb-2 uppercase">Restricted Access</h3>
-                    <p class="text-gray-400 text-xs md:text-sm mb-8 max-w-md">Engineering telemetry is classified. Enter clearance code.</p>
-                    <div class="flex flex-col sm:flex-row gap-3 w-full max-w-sm">
-                        <input type="password" id="clearance-code" class="w-full bg-black/50 border border-cyan-900 text-cyan-400 px-4 py-3 font-mono-tech text-center rounded outline-none focus:border-cyan-400 transition shadow-inner" placeholder="ENTER CODE">
-                        <button onclick="checkClearance()" class="glass-btn px-6 py-3 rounded">Decrypt</button>
-                    </div>
-                    <p id="lock-error" class="text-red-500 font-mono-tech text-xs mt-4 opacity-0 transition-opacity">ACCESS DENIED.</p>
+                <div class="dim-item">
+                  <span class="dk">Thrust Datum</span>
+                  <span class="dv">25% MAC Balanced</span>
                 </div>
-
-                <div class="p-4 sm:p-6 md:p-8">
-                    <div class="flex flex-wrap gap-3 mb-6 justify-center md:justify-start w-full">
-                        <button id="btn-arch" class="glass-btn px-4 py-2 text-xs rounded active-tab" onclick="openTab(event, 'tab-architecture')" style="border-color: var(--cyan-glow); background: rgba(0, 229, 255, 0.1);">Architecture</button>
-                        <button class="glass-btn px-4 py-2 text-xs rounded" onclick="openTab(event, 'tab-compressor')">Compressor</button>
-                        <button class="glass-btn px-4 py-2 text-xs rounded" onclick="openTab(event, 'tab-pa1')">PA1 DCFPS</button>
-                        <button class="glass-btn px-4 py-2 text-xs rounded" onclick="openTab(event, 'tab-propeller')">Propeller</button>
-                        <button class="glass-btn px-4 py-2 text-xs rounded" onclick="openTab(event, 'tab-wings')">Morphing Wings</button>
-                        <button class="glass-btn px-4 py-2 text-xs rounded" onclick="openTab(event, 'tab-energy')">Energy Core</button>
-                    </div>
-
-                    <div class="w-full border-t border-gray-800 pt-6">
-                        <div id="tab-architecture" class="tab-content active w-full">
-                            <div class="grid lg:grid-cols-2 gap-6 items-start w-full">
-                                <div class="glass-panel p-2 h-[300px] sm:h-[400px] w-full rounded flex justify-center items-center"><img src="https://i.ibb.co/2Yc6TdXj/cs-of-jetayu-1.png" alt="Internal Architecture" class="object-contain h-full w-full rounded"></div>
-                                <div class="space-y-4"><h3 class="text-xl font-light text-white uppercase tracking-widest">Internal Architecture</h3><p class="text-gray-400 text-sm font-light">Complete technical schematic outlining the hybrid-eVTOL UAV cross-section.</p></div>
-                            </div>
-                        </div>
-                        <div id="tab-compressor" class="tab-content w-full">
-                            <div class="grid lg:grid-cols-2 gap-6 items-start w-full">
-                                <div class="glass-panel p-2 h-[300px] w-full rounded flex justify-center items-center"><img src="https://i.ibb.co/ccVpfMy1/Screenshot-10.png" alt="Compressor" class="object-contain h-full w-full"></div>
-                                <div class="space-y-4"><h3 class="text-xl font-light text-white uppercase tracking-widest">Mixed-Flow Compressor</h3><p class="text-gray-400 text-sm font-light">66,000 RPM titanium core for fluidic injection.</p></div>
-                            </div>
-                        </div>
-                        <div id="tab-pa1" class="tab-content w-full">
-                            <div class="grid lg:grid-cols-2 gap-6 items-start w-full">
-                                <div class="glass-panel p-2 h-[300px] w-full rounded flex justify-center items-center"><img src="https://i.ibb.co/ycDSSCPN/Gemini-Generated-Image-n26shpn26shpn26s.png" alt="PA1" class="object-contain h-full w-full rounded"></div>
-                                <div class="space-y-4"><h3 class="text-xl font-light text-white uppercase tracking-widest">PA1 Propulsion Pods</h3><p class="text-gray-400 text-sm font-light">Fluidic multipliers utilizing the Coanda effect.</p></div>
-                            </div>
-                        </div>
-                        <div id="tab-wings" class="tab-content w-full">
-                            <div class="grid lg:grid-cols-2 gap-6 items-start w-full">
-                                <div class="glass-panel p-2 h-[300px] w-full rounded flex justify-center items-center"><img src="https://i.ibb.co/PsRD32bt/Gemini-Generated-Image-rzcyo0rzcyo0rzcy.png" alt="Wings" class="object-contain h-full w-full rounded"></div>
-                                <div class="space-y-4"><h3 class="text-xl font-light text-white uppercase tracking-widest">Morphing Wings</h3><p class="text-gray-400 text-sm font-light">Translating-pivot sequence for VTOL to high-lift.</p></div>
-                            </div>
-                        </div>
-                        <div id="tab-propeller" class="tab-content w-full">
-                            <div class="grid lg:grid-cols-2 gap-6 items-start w-full">
-                                <div class="glass-panel p-2 h-[300px] w-full rounded flex justify-center items-center"><img src="https://i.ibb.co/qMVdMq4Q/PROPELLER-PROFILE.png" alt="Propeller" class="object-contain h-full w-full rounded"></div>
-                                <div class="space-y-4"><h3 class="text-xl font-light text-white uppercase tracking-widest">Propeller Blade Design</h3><p class="text-gray-400 text-sm font-light">Precision carbon fiber blades optimized for high-efficiency thrust and kinetic recovery.</p></div>
-                            </div>
-                        </div>
-                        <div id="tab-energy" class="tab-content w-full">
-                            <div class="grid lg:grid-cols-2 gap-6 items-start w-full">
-                                <div class="glass-panel p-2 h-[300px] w-full rounded flex justify-center items-center"><img src="https://i.ibb.co/mFS9ZFWD/Gemini-Generated-Image-o94mnao94mnao94m.png" alt="Energy Core" class="object-contain h-full w-full rounded"></div>
-                                <div class="space-y-4"><h3 class="text-xl font-light text-white uppercase tracking-widest">Energy Core</h3><p class="text-gray-400 text-sm font-light">16S Silicon-Anode pack with mid-flight kinetic regeneration via windmilling propellers.</p></div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="dim-item">
+                  <span class="dk">Demonstrator MTOW</span>
+                  <span class="dv">35 kg Class</span>
                 </div>
-            </div>
-        </section>
-
-        <section id="arena" class="w-full pt-8" data-aos="fade-up">
-            <div class="glass-panel p-12 md:p-20 text-center relative overflow-hidden rounded-xl">
-                <div class="absolute inset-0 bg-black/40"></div>
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(0,229,255,0.1),transparent_70%)] pointer-events-none"></div>
-                <div class="relative z-10 flex flex-col items-center">
-                    <p class="font-mono-tech text-cyan-300 text-xs mb-4 uppercase tracking-[0.3em]">Tactical Entertainment</p>
-                    <h2 class="text-5xl md:text-7xl font-bold text-white mb-8 uppercase tracking-widest drop-shadow-[0_0_15px_rgba(0,229,255,0.3)]">JC ARENA</h2>
-                    <a href="https://pranavjc8.github.io/jc-arena/" target="_blank" class="glass-btn px-10 py-4 rounded-full text-sm font-bold shadow-[0_0_20px_rgba(0,229,255,0.2)]">Initialize Arena</a>
+                <div class="dim-item">
+                  <span class="dk">Cruise Speed (Testbed)</span>
+                  <span class="dv">~95 km/h (26 m/s)</span>
                 </div>
-            </div>
-        </section>
-
-        <section id="contact" data-aos="fade-up" class="w-full mb-12">
-            <div class="flex items-center gap-4 mb-8 border-b border-gray-800 pb-4">
-                <span class="text-cyan-400 font-mono-tech text-lg">04</span>
-                <h2 class="text-2xl text-white uppercase tracking-widest font-light">Organization Details</h2>
-            </div>
-            <div class="grid md:grid-cols-2 gap-6 w-full">
-                <div class="glass-panel p-8 rounded-lg">
-                    <h3 class="font-mono-tech text-cyan-400 text-base uppercase mb-6 tracking-widest border-b border-gray-700/50 pb-3 flex items-center gap-2">Corporate Registry</h3>
-                    <div class="space-y-4 text-gray-300 font-mono-tech text-xs sm:text-sm">
-                        <div><p class="text-gray-500 mb-1">COMPANY NAME</p><p class="text-white">JC AEROSPACE PRIVATE LIMITED</p></div>
-                        <div><p class="text-gray-500 mb-1">DATE OF INCORPORATION</p><p class="text-white">14/05/2026</p></div>
-                        <div><p class="text-gray-500 mb-1">CIN</p><p class="text-cyan-400">U30300KA2026PTC220821</p></div>
-                        <div><p class="text-gray-500 mb-1">HEADQUARTERS</p><p class="text-white">BENGALURU, KARNATAKA</p></div>
-                    </div>
+                <div class="dim-item">
+                  <span class="dk">V-Tail Cant</span>
+                  <span class="dv">34° Outward</span>
                 </div>
-                <div class="glass-panel p-8 rounded-lg">
-                    <h3 class="font-mono-tech text-cyan-400 text-base uppercase mb-6 tracking-widest border-b border-gray-700/50 pb-3 flex items-center gap-2">Contact Channels</h3>
-                    <div class="space-y-5 text-gray-300 font-mono-tech text-xs sm:text-sm">
-                        <div><p class="text-gray-500 mb-1">PRIMARY EMAIL</p><a href="mailto:pranav@jcaerospace.in" class="text-white hover:text-cyan-400 transition">pranav@jcaerospace.in</a></div>
-                        <div><p class="text-gray-500 mb-1">SECONDARY EMAIL</p><a href="mailto:aerospacejc@gmail.com" class="text-white hover:text-cyan-400 transition">aerospacejc@gmail.com</a></div>
-                        <div class="pt-2"><p class="text-gray-500 mb-1">DIRECT LINE</p><a href="tel:+918660734236" class="text-cyan-400 text-lg hover:text-white transition">+91 86607 34236</a></div>
-                    </div>
-                </div>
+              </div>
             </div>
-        </section>
 
-        <footer class="border-t border-gray-800 pt-8 mt-12 flex flex-col sm:flex-row justify-between text-[10px] font-mono-tech text-gray-500 uppercase tracking-widest gap-4">
-            <p>HQ: Bengaluru, India // COMMS: pranav@jcaerospace.in</p>
-            <p>&copy; 2026 JC AEROSPACE CORP.</p>
-        </footer>
-    </main>
+            <div id="tab-compressor" class="sub-pane" role="tabpanel">
+              <div class="sub-visual">
+                <div class="sub-visual-tools">
+                  <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
+                  <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
+                </div>
+                <img src="assets/images/telemetry/compressor.webp" data-src="assets/images/telemetry/compressor.webp" alt="Mixed-flow titanium compressor assembly schematic (2.8K HD)" loading="lazy" width="2816" height="1536">
+              </div>
+              <div class="sub-copy">
+                <h3>Mixed-Flow Compressor Core</h3>
+                <p>High-RPM titanium mixed-flow impeller designed for pressurized fluidic boundary-layer injection and Coanda thrust augmentation across the Pã1 nacelle manifold.</p>
+              </div>
+            </div>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({ duration: 800, once: true, offset: 50 });
+            <div id="tab-pa1" class="sub-pane" role="tabpanel">
+              <div class="sub-visual">
+                <div class="sub-visual-tools">
+                  <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
+                  <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
+                </div>
+                <img src="assets/images/telemetry/pa1-dcfps.webp" data-src="assets/images/telemetry/pa1-dcfps.webp" alt="Pã1 ducted fluidic propulsion pod technical render (2.6K HD)" loading="lazy" width="2612" height="1632">
+              </div>
+              <div class="sub-copy">
+                <h3>Pã1 Ducted Propulsion Pods</h3>
+                <p>Shrouded Ø651 mm carbon nacelles combining 5-blade rotor thrust with Coanda fluidic entrainment and 6-vane stator flow straightening for superior hover disk efficiency and reduced acoustic radiation.</p>
+              </div>
+            </div>
 
-        function toggleMenu() {
-            const menu = document.getElementById('side-menu');
-            const overlay = document.getElementById('menu-overlay');
-            menu.classList.toggle('open');
-            overlay.classList.toggle('open');
-        }
+            <div id="tab-propeller" class="sub-pane" role="tabpanel">
+              <div class="sub-visual">
+                <div class="sub-visual-tools">
+                  <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
+                  <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
+                </div>
+                <img src="assets/images/telemetry/propeller.webp" data-src="assets/images/telemetry/propeller.webp" alt="Carbon-fiber propeller blade geometry and twist analysis (2.8K HD)" loading="lazy" width="2816" height="1536">
+              </div>
+              <div class="sub-copy">
+                <h3>Solid CVPM Propeller Blades</h3>
+                <p>Precision-molded 5-blade carbon rotors with collective variable pitch from 15° high-lift hover to 30° cruise and windmilling kinetic recovery — fully sealed inside a solid spinner assembly.</p>
+              </div>
+            </div>
 
-        function checkClearance() {
-            const codeInput = document.getElementById('clearance-code');
-            const errorText = document.getElementById('lock-error');
-            const val = codeInput.value.trim().toUpperCase();
-            if (val === 'JC2026') {
-                document.getElementById('secure-container').classList.add('unlocked');
-            } else {
-                errorText.style.opacity = '1';
-                codeInput.value = '';
-                codeInput.classList.add('translate-x-2');
-                setTimeout(() => codeInput.classList.remove('translate-x-2'), 100);
-            }
-        }
-        document.getElementById('clearance-code').addEventListener('keypress', function (e) { if (e.key === 'Enter') checkClearance(); });
+            <div id="tab-wings" class="sub-pane" role="tabpanel">
+              <div class="sub-visual">
+                <div class="sub-visual-tools">
+                  <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
+                  <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
+                </div>
+                <img src="assets/images/telemetry/morphing-wings.webp" data-src="assets/images/telemetry/morphing-wings.webp" alt="Adaptive morphing wing transition geometry (2.4K HD)" loading="lazy" width="2400" height="1788">
+              </div>
+              <div class="sub-copy">
+                <h3>Adaptive Wing &amp; Rotary Arm Geometry</h3>
+                <p>High-aspect-ratio swept carbon wing planform with upturned crescent winglets and blended rotary pod arms minimizing vertical downwash drag during hover while maximizing cruise lift-to-drag ratio.</p>
+              </div>
+            </div>
 
-        window.openTab = function(evt, tabName) {
-            document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
-            document.querySelectorAll("#secure-container .glass-btn").forEach(b => {
-                b.style.borderColor = "rgba(0, 229, 255, 0.3)";
-                b.style.background = "rgba(10, 13, 20, 0.5)"; 
-            });
-            document.getElementById(tabName).classList.add("active");
-            evt.currentTarget.style.borderColor = "var(--cyan-glow)";
-            evt.currentTarget.style.background = "rgba(0, 229, 255, 0.1)"; 
-        };
+            <div id="tab-energy" class="sub-pane" role="tabpanel">
+              <div class="sub-visual">
+                <div class="sub-visual-tools">
+                  <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
+                  <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
+                </div>
+                <img src="assets/images/telemetry/energy-core.webp" data-src="assets/images/telemetry/energy-core.webp" alt="16S silicon-anode hybrid energy core module (2.8K HD)" loading="lazy" width="2816" height="1536">
+              </div>
+              <div class="sub-copy">
+                <h3>Hybrid Energy Core</h3>
+                <p>High-energy-density 16S silicon-anode battery architecture paired with APU generation and mid-flight kinetic energy recovery via windmilling propellers during descent and cruise segments.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        // Hero Asset Carousel Logic
-        let currentAsset = 0;
-        const totalAssets = 3;
-        const captions = [
-            "FIG 1.0 - FLIGHT SIMULATION VIDEO",
-            "FIG 1.1 - 2D SCHEMATIC OVERVIEW",
-            "FIG 1.2 - SPECTRUM ANALYSIS"
-        ];
-        let loopInterval;
-        const video = document.getElementById('hero-asset-0');
-        const playIcon = document.getElementById('play-icon');
+    <!-- ===================================================================
+         JC ARENA DIVISION BAND
+         =================================================================== -->
+    <section id="arena" class="section-block" style="padding:52px 0;">
+      <div class="container">
+        <div class="arena-band">
+          <div>
+            <div class="mono" style="font-size:0.68rem; letter-spacing:0.2em; color:var(--accent-cyan); text-transform:uppercase; margin-bottom:8px;">
+              DIVISION OF JC AEROSPACE // TACTICAL DRONE ARENA
+            </div>
+            <h2 style="font-family:var(--font-aero); font-size:clamp(1.6rem, 3.2vw, 2.4rem); color:#ffffff; letter-spacing:0.12em;">
+              JC ARENA
+            </h2>
+            <p style="color:var(--text-secondary); max-width:560px; margin-top:8px; font-size:0.92rem;">
+              Interactive tactical drone flight entertainment, pilot skill testing, and caged sphere-guard aerial competition powered by JC Aerospace hardware.
+            </p>
+          </div>
+          <a href="https://pranavjc8.github.io/jc-arena/" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+            Initialize JC Arena ↗
+          </a>
+        </div>
+      </div>
+    </section>
 
-        function showAsset(index) {
-            // Jump forward by a 25% increment when cycling back to the video
-            if (index === 0 && currentAsset !== 0 && video.duration) {
-                video.currentTime = (video.currentTime + (video.duration * 0.25)) % video.duration;
-            }
+    <!-- ===================================================================
+         SECTION 04 — CORPORATE REGISTRY, CONTACT & TECHNICAL INQUIRY
+         =================================================================== -->
+    <section id="contact" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">
+            <span class="sec-num">04</span>
+            CORPORATE REGISTRY &amp; PARTNERSHIPS
+          </div>
+          <h2 class="section-title">Organization Details &amp; Technical Inquiry</h2>
+        </div>
 
-            document.querySelectorAll('.hero-asset').forEach((el, i) => {
-                if (i === index) {
-                    el.classList.replace('opacity-0', 'opacity-100');
-                    el.classList.add('z-20');
-                    el.classList.remove('z-10');
-                    if(i === 0 && !video.paused) video.play(); // resume video if it was playing
-                } else {
-                    el.classList.replace('opacity-100', 'opacity-0');
-                    el.classList.add('z-10');
-                    el.classList.remove('z-20');
-                    if(i === 0) video.pause(); // pause video when hidden
-                }
-            });
-            const cap = document.getElementById('hero-caption');
-            if(cap) cap.textContent = captions[index];
-            currentAsset = index;
-        }
+        <div class="contact-grid">
+          <!-- Corporate Registry Card -->
+          <div class="eng-card">
+            <h3 class="mono" style="font-size:0.74rem; letter-spacing:0.18em; color:var(--accent-cyan); text-transform:uppercase; margin-bottom:18px;">
+              Corporate Registry (MCA India)
+            </h3>
+            <div class="registry-list">
+              <div class="reg-row">
+                <div class="reg-k">Legal Entity</div>
+                <div class="reg-v">JC AEROSPACE PRIVATE LIMITED</div>
+              </div>
+              <div class="reg-row">
+                <div class="reg-k">Corporate Identity Number (CIN)</div>
+                <div class="reg-v" style="color:var(--accent-cyan);">U30300KA2026PTC220821</div>
+              </div>
+              <div class="reg-row">
+                <div class="reg-k">Date of Incorporation</div>
+                <div class="reg-v">14 May 2026</div>
+              </div>
+              <div class="reg-row">
+                <div class="reg-k">Headquarters</div>
+                <div class="reg-v">Bengaluru, Karnataka, India</div>
+              </div>
+            </div>
+          </div>
 
-        function nextAsset() {
-            let next = (currentAsset + 1) % totalAssets;
-            showAsset(next);
-            resetLoop();
-        }
+          <!-- Direct Channels Card -->
+          <div class="eng-card">
+            <h3 class="mono" style="font-size:0.74rem; letter-spacing:0.18em; color:var(--accent-cyan); text-transform:uppercase; margin-bottom:18px;">
+              Direct Engineering Channels
+            </h3>
+            <div class="registry-list">
+              <div class="reg-row">
+                <div class="reg-k">Primary Email</div>
+                <div class="reg-v"><a href="mailto:pranav@jcaerospace.in">pranav@jcaerospace.in</a></div>
+              </div>
+              <div class="reg-row">
+                <div class="reg-k">General / Partner Email</div>
+                <div class="reg-v"><a href="mailto:aerospacejc@gmail.com">aerospacejc@gmail.com</a></div>
+              </div>
+              <div class="reg-row">
+                <div class="reg-k">Direct Line</div>
+                <div class="reg-v"><a href="tel:+918660734236" style="color:var(--accent-cyan); font-size:1.05rem;">+91 86607 34236</a></div>
+              </div>
+              <div class="reg-row">
+                <div class="reg-k">Domain</div>
+                <div class="reg-v">https://jcaerospace.in</div>
+              </div>
+            </div>
+          </div>
 
-        function prevAsset() {
-            let prev = (currentAsset - 1 + totalAssets) % totalAssets;
-            showAsset(prev);
-            resetLoop();
-        }
+          <!-- Inquiry / Technical Dossier Request Form -->
+          <div class="eng-card">
+            <h3 class="mono" style="font-size:0.74rem; letter-spacing:0.18em; color:var(--accent-cyan); text-transform:uppercase; margin-bottom:18px;">
+              Request Technical Brief / Demo
+            </h3>
+            <form id="inquiry-form" class="inquiry-form">
+              <div class="form-row-2">
+                <div>
+                  <label for="inq-name" class="field-label">Name / Organization *</label>
+                  <input id="inq-name" name="name" type="text" class="eng-input" style="width:100%;" placeholder="Your name or company" required>
+                </div>
+                <div>
+                  <label for="inq-email" class="field-label">Work Email *</label>
+                  <input id="inq-email" name="email" type="email" class="eng-input" style="width:100%;" placeholder="you@organization.com" required>
+                </div>
+              </div>
+              <div>
+                <label for="inq-topic" class="field-label">Inquiry Type</label>
+                <select id="inq-topic" name="topic" class="eng-input" style="width:100%;">
+                  <option value="Investor / Strategic Partnership">Investor / Strategic Partnership</option>
+                  <option value="Defense / Logistics Evaluation">Defense / Logistics Evaluation</option>
+                  <option value="Technical Vault Clearance">Request Telemetry Vault Clearance</option>
+                  <option value="JC Arena Collaboration">JC Arena Collaboration</option>
+                </select>
+              </div>
+              <div>
+                <label for="inq-msg" class="field-label">Message / Mission Requirements *</label>
+                <textarea id="inq-msg" name="message" class="eng-textarea" placeholder="Share payload, range, investment, or collaboration details..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Transmit Inquiry</button>
+              <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        function startCrossfadeLoop() {
-            loopInterval = setInterval(nextAsset, 12000); // 12 seconds per slide
-        }
+  </main>
 
-        function resetLoop() {
-            clearInterval(loopInterval);
-            startCrossfadeLoop();
-        }
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/jc-emblem.png" alt="JC Jet Emblem" class="emblem" width="30" height="30">
+        <img src="assets/images/jc-monogram.svg" alt="JC Monogram" class="monogram" width="56" height="17">
+        <span style="font-family:var(--font-aero); font-size:0.65rem; letter-spacing:0.22em; color:#e2e8f0;">AEROSPACE</span>
+      </div>
+      <span>HQ: BENGALURU, INDIA // PRANAV@JCAEROSPACE.IN</span>
+      <span>&copy; 2026 JC AEROSPACE PRIVATE LIMITED.</span>
+    </div>
+  </footer>
 
-        function togglePlay() {
-            if (video.paused) {
-                // If hitting play while on an image, jump to video first
-                if (currentAsset !== 0) {
-                    showAsset(0);
-                    resetLoop();
-                }
-                video.play();
-                video.muted = false;
-                playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
-            } else {
-                video.pause();
-                playIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
-            }
-        }
+  <!-- Fullscreen Blueprint Lightbox Modal -->
+  <div id="blueprint-lightbox" class="blueprint-lightbox" aria-hidden="true" role="dialog" aria-label="Full-Screen Schematic Viewer" onclick="closeLightbox()">
+    <div class="lightbox-bar" onclick="event.stopPropagation()">
+      <span id="lightbox-caption">ENGINEERING SCHEMATIC</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeLightbox()">Close [ESC]</button>
+    </div>
+    <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
+  </div>
 
-        // Start loop automatically
-        startCrossfadeLoop();
-
-    </script>
+  <script src="assets/js/media-config.js?v=5"></script>
+  <script src="assets/js/main.js?v=5" defer></script>
+  <script type="module" src="assets/js/jetayu-3d.js?v=5"></script>
 </body>
 </html>

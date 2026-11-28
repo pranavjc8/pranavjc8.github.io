@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 80" fill="none" role="img" aria-label="JC Monogram">
+  <defs>
+    <!-- Primary brushed liquid-chrome diagonal stem gradient -->
+    <linearGradient id="jcStemGrad" x1="120" y1="6" x2="108" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="28%" stop-color="#e5eaf0"/>
+      <stop offset="68%" stop-color="#a8b3c2"/>
+      <stop offset="100%" stop-color="#8b96a6"/>
+    </linearGradient>
+
+    <!-- J lower swept horizontal wing foot gradient -->
+    <linearGradient id="jcFootGrad" x1="10" y1="62" x2="90" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#dce3ec"/>
+      <stop offset="85%" stop-color="#b4becb"/>
+      <stop offset="100%" stop-color="#8c97a6"/>
+    </linearGradient>
+
+    <!-- C upper & lower beveled horizontal arms gradient -->
+    <linearGradient id="jcArmTopGrad" x1="175" y1="8" x2="225" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#e2e8f0"/>
+      <stop offset="78%" stop-color="#a3afbe"/>
+      <stop offset="100%" stop-color="#7c8899"/>
+    </linearGradient>
+
+    <linearGradient id="jcArmBotGrad" x1="160" y1="52" x2="215" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="32%" stop-color="#dce3ec"/>
+      <stop offset="76%" stop-color="#9aa6b6"/>
+      <stop offset="100%" stop-color="#7c8899"/>
+    </linearGradient>
+
+    <!-- Subtle top specular rim sheen -->
+    <linearGradient id="jcRim" x1="0" y1="8" x2="255" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#94a3b8" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- LETTER J: Swept horizontal foot + raked diagonal spine -->
+  <!-- Horizontal foot bar (faceted join at x=84..76) -->
+  <polygon points="10,72 28,52 86,52 77,72" fill="url(#jcFootGrad)"/>
+  <!-- J diagonal spine -->
+  <polygon points="112,8 144,8 117,72 77,72 86,52 93,52" fill="url(#jcStemGrad)"/>
+  <!-- Subtle facet crease highlight on J -->
+  <polyline points="28,52 86,52 112,8 144,8" stroke="url(#jcRim)" stroke-width="1" fill="none"/>
+
+  <!-- LETTER C: Parallel raked diagonal spine + beveled top & bottom wings -->
+  <!-- C top horizontal wing -->
+  <polygon points="184,8 252,8 234,26 176,26" fill="url(#jcArmTopGrad)"/>
+  <!-- C bottom horizontal wing -->
+  <polygon points="166,52 244,52 225,72 157,72" fill="url(#jcArmBotGrad)"/>
+  <!-- C diagonal spine (layered cleanly over wing roots for folded chrome depth) -->
+  <polygon points="154,8 186,8 159,72 127,72" fill="url(#jcStemGrad)"/>
+  <!-- Subtle specular edge highlights on C -->
+  <polyline points="154,8 252,8" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1" fill="none"/>
+  <polyline points="166,52 244,52" stroke="#ffffff" stroke-opacity="0.55" stroke-width="0.9" fill="none"/>
+</svg>
