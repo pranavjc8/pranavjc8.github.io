@@ -1,5 +1,5 @@
 /**
- * JC AEROSPACE — Site Interactions, Dual Cinema Sync, Telemetry Lightbox & Azure-Ready Inquiry
+ * JC AEROSPACE — Site Interactions, Seamless 2-Part Hero Cinema, Telemetry Lightbox & Inquiry
  */
 
 // 1. Mobile Navigation Drawer
@@ -22,128 +22,186 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// 2. Reusable Cinema Player Controller (supports Azure MEDIA_BASE_URL + live telemetry sync)
-const HERO_CHAPTERS = [
-  { t: 0.0,  code: '01 / AIRFRAME',   label: '2×2 Twill Carbon Nose Spear & Stealth Fairing' },
-  { t: 1.7,  code: '02 / INTAKE',     label: '5-Bay Ventral Chin Intake Airflow Ingestion' },
-  { t: 3.8,  code: '03 / PROPULSION', label: 'Pã1 Ø651 mm Ducted Coanda Nacelle Intake' },
-  { t: 5.7,  code: '04 / CVPM ROTOR', label: 'Solid 5-Blade Collective Pitch Actuation (15° ↔ 30°)' },
-  { t: 8.2,  code: '05 / STRUCTURE',  label: 'Carbon Spine, Crescent Winglets & Aviation Strobes' },
-  { t: 11.4, code: '06 / AFT CORE',   label: '34° Cant V-Tail & Dark Titanium Thermal Louvers' },
-  { t: 13.2, code: '07 / VECTORING',  label: 'Rotary Wing-Arms Tilting Pã1 Pods (0° → -90° VTOL)' },
-  { t: 18.8, code: '08 / LIFTOFF',    label: 'Counter-Rotating Vertical Takeoff & Hover Stabilization' },
+// 2. Seamless 2-Part Hero Cinema Sequence:
+//    Part 1: Jetayu VTOL Liftoff  --->  Part 2: Golden-Hour Coastal Sunrise Flight (auto-chains & loops)
+const HERO_PLAYLIST = [
+  {
+    videoId: 'hero-video-1',
+    hudTitle: 'JETAYU // VTOL LIFTOFF',
+    hudSub: 'PART 01 / 02 · 2×2 CARBON AIRFRAME',
+    isGolden: false,
+    chapters: [
+      { t: 0.0,  code: '01 / AIRFRAME',   label: '2×2 Twill Carbon Nose Spear & Stealth Fairing' },
+      { t: 1.7,  code: '02 / INTAKE',     label: '5-Bay Ventral Chin Intake Airflow Ingestion' },
+      { t: 3.8,  code: '03 / PROPULSION', label: 'Pã1 Ø651 mm Ducted Coanda Nacelle Intake' },
+      { t: 5.7,  code: '04 / CVPM ROTOR', label: 'Solid 5-Blade Collective Pitch Actuation (15° ↔ 30°)' },
+      { t: 8.2,  code: '05 / STRUCTURE',  label: 'Carbon Spine, Crescent Winglets & Aviation Strobes' },
+      { t: 11.4, code: '06 / AFT CORE',   label: '34° Cant V-Tail & Dark Titanium Thermal Louvers' },
+      { t: 13.2, code: '07 / VECTORING',  label: 'Rotary Wing-Arms Tilting Pã1 Pods (0° → -90° VTOL)' },
+      { t: 18.8, code: '08 / LIFTOFF',    label: 'Counter-Rotating Vertical Takeoff & Hover Stabilization' },
+    ],
+  },
+  {
+    videoId: 'hero-video-2',
+    hudTitle: 'JETAYU // GOLDEN-HOUR FLIGHT',
+    hudSub: 'PART 02 / 02 · VTOL-TO-CRUISE TRANSITION',
+    isGolden: true,
+    chapters: [
+      { t: 0.0,  code: '01 / SKYPORT ARMING',    label: 'Coastal Rooftop Helipad Spool-Up & Pod Initialization' },
+      { t: 3.5,  code: '02 / VTOL ASCENT',       label: 'Vertical -90° Liftoff Against Golden-Hour Horizon' },
+      { t: 7.8,  code: '03 / VECTOR TRANSITION', label: 'Mid-Air Pod Pitchover (-90° → 0°) & Wing Lift Handover' },
+      { t: 12.2, code: '04 / SUNRISE CRUISE',    label: 'Clean Fixed-Wing Cruise Acceleration Over Coastal Sea' },
+    ],
+  },
 ];
 
-const GOLDENHOUR_CHAPTERS = [
-  { t: 0.0,  code: '01 / SKYPORT ARMING',    label: 'Coastal Rooftop Helipad Spool-Up & Pod Initialization' },
-  { t: 3.5,  code: '02 / VTOL ASCENT',       label: 'Vertical -90° Liftoff Against Golden-Hour Horizon' },
-  { t: 7.8,  code: '03 / VECTOR TRANSITION', label: 'Mid-Air Pod Pitchover (-90° → 0°) & Wing Lift Handover' },
-  { t: 12.2, code: '04 / SUNRISE CRUISE',    label: 'Clean Fixed-Wing Cruise Acceleration Over Coastal Sea' },
-];
+function initHeroSequence() {
+  const frame = document.getElementById('hero-cinema');
+  const playBtn = document.getElementById('hero-play-btn');
+  const muteBtn = document.getElementById('hero-mute-btn');
+  const fsBtn = document.getElementById('hero-fs-btn');
+  const progressFill = document.getElementById('cinema-progress-fill');
+  const phaseCode = document.getElementById('video-phase-code');
+  const phaseLabel = document.getElementById('video-phase-label');
+  const hudTitle = document.getElementById('hero-hud-title');
+  const hudSub = document.getElementById('hero-hud-sub');
+  const reelBtns = document.querySelectorAll('[data-hero-reel]');
 
-function bindCinemaPlayer({
-  videoId,
-  playBtnId,
-  muteBtnId,
-  fsBtnId,
-  progressId,
-  phaseCodeId,
-  phaseLabelId,
-  chapters,
-  lazyAutoplay = false,
-}) {
-  const video = document.getElementById(videoId);
-  if (!video) return;
+  const videos = HERO_PLAYLIST.map((item) => document.getElementById(item.videoId));
+  if (!frame || videos.some((v) => !v)) return;
 
-  // Apply Azure CDN base URL if configured in media-config.js
+  // Apply Azure CDN URLs if configured
   if (window.JC_CONFIG && window.JC_CONFIG.MEDIA_BASE_URL) {
-    const srcEl = video.querySelector('source');
-    if (srcEl && srcEl.dataset.src) {
-      srcEl.src = window.JC_CONFIG.media(srcEl.dataset.src);
-      video.load();
-    }
-    if (video.dataset.poster) {
-      video.poster = window.JC_CONFIG.media(video.dataset.poster);
-    }
+    videos.forEach((v) => {
+      const srcEl = v.querySelector('source');
+      if (srcEl && srcEl.dataset.src) {
+        srcEl.src = window.JC_CONFIG.media(srcEl.dataset.src);
+        v.load();
+      }
+      if (v.dataset.poster) {
+        v.poster = window.JC_CONFIG.media(v.dataset.poster);
+      }
+    });
   }
 
-  const playBtn = document.getElementById(playBtnId);
-  const muteBtn = document.getElementById(muteBtnId);
-  const fsBtn = document.getElementById(fsBtnId);
-  const progressFill = document.getElementById(progressId);
-  const phaseCode = document.getElementById(phaseCodeId);
-  const phaseLabel = document.getElementById(phaseLabelId);
+  let activeIdx = 0;
+  let isMuted = true;
 
-  const syncPlay = () => {
-    if (playBtn) playBtn.textContent = video.paused ? 'Play' : 'Pause';
-  };
-  const syncMute = () => {
-    if (muteBtn) muteBtn.textContent = video.muted ? 'Unmute' : 'Mute';
-  };
+  const getActiveVideo = () => videos[activeIdx];
 
-  const tryPlay = () => {
-    const p = video.play();
-    if (p && typeof p.catch === 'function') p.catch(syncPlay);
+  const syncButtons = () => {
+    const v = getActiveVideo();
+    if (playBtn) playBtn.textContent = v.paused ? 'Play' : 'Pause';
+    if (muteBtn) muteBtn.textContent = isMuted ? 'Unmute' : 'Mute';
+    reelBtns.forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.heroReel) === activeIdx);
+    });
   };
 
-  if (lazyAutoplay === 'manual') {
-    // Vault-gated video: stays paused until user unlocks Vault and selects its tab
-    syncPlay();
-  } else if (lazyAutoplay && 'IntersectionObserver' in window) {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            if (video.preload === 'none') video.preload = 'metadata';
-            tryPlay();
-          } else if (!video.paused) {
-            video.pause();
-          }
-        }
-      },
-      { threshold: 0.25 }
-    );
-    obs.observe(video);
-  } else {
-    tryPlay();
-  }
-
-  video.addEventListener('play', syncPlay);
-  video.addEventListener('pause', syncPlay);
-
-  video.addEventListener('timeupdate', () => {
-    if (video.duration && progressFill) {
-      progressFill.style.width = `${(video.currentTime / video.duration) * 100}%`;
-    }
-    let active = chapters[0];
-    for (const ch of chapters) {
-      if (video.currentTime >= ch.t) active = ch;
+  const updatePhaseHUD = (idx, currentTime) => {
+    const item = HERO_PLAYLIST[idx];
+    let active = item.chapters[0];
+    for (const ch of item.chapters) {
+      if (currentTime >= ch.t) active = ch;
     }
     if (phaseCode) phaseCode.textContent = active.code;
     if (phaseLabel) phaseLabel.textContent = active.label;
+  };
+
+  const switchReel = (nextIdx, autoplay = true) => {
+    const prevVideo = videos[activeIdx];
+    const nextVideo = videos[nextIdx];
+    const item = HERO_PLAYLIST[nextIdx];
+
+    if (prevVideo && prevVideo !== nextVideo) {
+      prevVideo.pause();
+      prevVideo.classList.remove('active');
+    }
+
+    activeIdx = nextIdx;
+    nextVideo.muted = isMuted;
+    nextVideo.currentTime = 0;
+    nextVideo.classList.add('active');
+
+    frame.classList.toggle('reel-golden', item.isGolden);
+    if (hudTitle) hudTitle.textContent = item.hudTitle;
+    if (hudSub) hudSub.textContent = item.hudSub;
+    if (progressFill) progressFill.style.width = '0%';
+    updatePhaseHUD(nextIdx, 0);
+
+    if (autoplay) {
+      const p = nextVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(syncButtons);
+    }
+    syncButtons();
+  };
+
+  // Bind events for both videos in the chain
+  videos.forEach((v, idx) => {
+    v.addEventListener('play', () => {
+      if (idx === activeIdx) syncButtons();
+    });
+    v.addEventListener('pause', () => {
+      if (idx === activeIdx) syncButtons();
+    });
+    v.addEventListener('timeupdate', () => {
+      if (idx !== activeIdx) return;
+      if (v.duration && progressFill) {
+        progressFill.style.width = `${(v.currentTime / v.duration) * 100}%`;
+      }
+      updatePhaseHUD(idx, v.currentTime);
+    });
+    // Seamlessly chain Part 1 -> Part 2 -> Part 1!
+    v.addEventListener('ended', () => {
+      if (idx !== activeIdx) return;
+      const next = (idx + 1) % videos.length;
+      switchReel(next, true);
+    });
+  });
+
+  // Manual clip switch buttons (01 VTOL / 02 Golden Hour)
+  reelBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetIdx = Number(btn.dataset.heroReel);
+      if (targetIdx >= 0 && targetIdx < videos.length) {
+        switchReel(targetIdx, true);
+      }
+    });
   });
 
   if (playBtn) {
     playBtn.addEventListener('click', () => {
-      if (video.paused) tryPlay();
-      else video.pause();
-    });
-  }
-  if (muteBtn) {
-    muteBtn.addEventListener('click', () => {
-      video.muted = !video.muted;
-      syncMute();
-    });
-  }
-  if (fsBtn) {
-    fsBtn.addEventListener('click', () => {
-      if (video.requestFullscreen) video.requestFullscreen();
-      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+      const v = getActiveVideo();
+      if (v.paused) {
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(syncButtons);
+      } else {
+        v.pause();
+      }
     });
   }
 
-  syncPlay();
-  syncMute();
+  if (muteBtn) {
+    muteBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      videos.forEach((v) => {
+        v.muted = isMuted;
+      });
+      syncButtons();
+    });
+  }
+
+  if (fsBtn) {
+    fsBtn.addEventListener('click', () => {
+      const v = getActiveVideo();
+      if (frame.requestFullscreen) frame.requestFullscreen();
+      else if (v.requestFullscreen) v.requestFullscreen();
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    });
+  }
+
+  // Start sequence on Part 1 (VTOL Liftoff)
+  switchReel(0, true);
 }
 
 // 3. Subsystem Telemetry Clearance, Fit-to-Frame Toggle & Fullscreen Lightbox
@@ -198,7 +256,6 @@ function initSubsystems() {
 
   const tabBtns = document.querySelectorAll('[data-sub-tab]');
   const tabPanes = document.querySelectorAll('.sub-pane');
-  const ghVideo = document.getElementById('goldenhour-video');
 
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -211,21 +268,10 @@ function initSubsystems() {
       tabPanes.forEach((pane) => {
         pane.classList.toggle('active', pane.id === targetId);
       });
-
-      // Play Golden-Hour video only when unlocked and active; pause when switching tabs
-      if (ghVideo) {
-        if (targetId === 'tab-goldenhour' && shell && shell.classList.contains('unlocked')) {
-          if (ghVideo.preload === 'none') ghVideo.preload = 'metadata';
-          const p = ghVideo.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        } else if (!ghVideo.paused) {
-          ghVideo.pause();
-        }
-      }
     });
   });
 
-  // Fit-mode toggle (Fill Frame vs Show Full Schematic) + Click-to-Zoom Lightbox
+  // Fit-mode toggle (Fill Frame vs Fit Full) + Click-to-Zoom Lightbox
   document.querySelectorAll('.sub-visual').forEach((wrap) => {
     const img = wrap.querySelector('img');
     const fitBtn = wrap.querySelector('[data-fit-toggle]');
@@ -250,7 +296,7 @@ function initSubsystems() {
     if (img) img.addEventListener('click', triggerZoom);
   });
 
-  // Also enable click-to-zoom lightbox on the encrypted 3-View orthographic images
+  // Enable click-to-zoom lightbox on the encrypted 3-View orthographic images
   document.querySelectorAll('#tab-3view .ortho-img-wrap img').forEach((img) => {
     img.style.cursor = 'zoom-in';
     img.addEventListener('click', () => openLightbox(img.src, img.alt));
@@ -311,30 +357,7 @@ function initInquiryForm() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  bindCinemaPlayer({
-    videoId: 'hero-video',
-    playBtnId: 'hero-play-btn',
-    muteBtnId: 'hero-mute-btn',
-    fsBtnId: 'hero-fs-btn',
-    progressId: 'cinema-progress-fill',
-    phaseCodeId: 'video-phase-code',
-    phaseLabelId: 'video-phase-label',
-    chapters: HERO_CHAPTERS,
-    lazyAutoplay: false,
-  });
-
-  bindCinemaPlayer({
-    videoId: 'goldenhour-video',
-    playBtnId: 'gh-play-btn',
-    muteBtnId: 'gh-mute-btn',
-    fsBtnId: 'gh-fs-btn',
-    progressId: 'gh-progress-fill',
-    phaseCodeId: 'gh-phase-code',
-    phaseLabelId: 'gh-phase-label',
-    chapters: GOLDENHOUR_CHAPTERS,
-    lazyAutoplay: 'manual',
-  });
-
+  initHeroSequence();
   initSubsystems();
   initInquiryForm();
 });

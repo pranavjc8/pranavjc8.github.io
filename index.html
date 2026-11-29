@@ -74,7 +74,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 
   <!-- Three.js ES Module Import Map -->
   <script type="importmap">
@@ -180,27 +180,42 @@
           </div>
         </div>
 
-        <!-- Hangar Cinema Video (Video 2: Dark Reveal + 0° -> -90° VTOL Takeoff) -->
-        <div class="cinema-frame">
-          <video
-            id="hero-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            poster="assets/images/jetayu-hero-poster.jpg"
-            data-poster="assets/images/jetayu-hero-poster.jpg"
-            aria-label="Jetayu Hybrid-eVTOL Cycles cinema reveal and vertical takeoff transition sequence"
-          >
-            <source src="assets/videos/jetayu-vtol-intro.mp4" data-src="assets/videos/jetayu-vtol-intro.mp4" type="video/mp4">
-          </video>
+        <!-- Seamless 2-Part Hero Cinema: Part 1 VTOL Liftoff -> Part 2 Golden-Hour Flight -->
+        <div id="hero-cinema" class="cinema-frame">
+          <div class="cinema-stage-box">
+            <video
+              id="hero-video-1"
+              class="hero-reel active"
+              autoplay
+              muted
+              playsinline
+              preload="metadata"
+              poster="assets/images/jetayu-hero-poster.jpg"
+              data-poster="assets/images/jetayu-hero-poster.jpg"
+              aria-label="Part 1: Jetayu Hybrid-eVTOL carbon reveal and vertical takeoff sequence"
+            >
+              <source src="assets/videos/jetayu-vtol-intro.mp4" data-src="assets/videos/jetayu-vtol-intro.mp4" type="video/mp4">
+            </video>
+
+            <video
+              id="hero-video-2"
+              class="hero-reel"
+              muted
+              playsinline
+              preload="metadata"
+              poster="assets/images/jetayu-goldenhour-poster.jpg"
+              data-poster="assets/images/jetayu-goldenhour-poster.jpg"
+              aria-label="Part 2: Jetayu Hybrid-eVTOL Golden-Hour coastal sunrise vertical ascent and cruise transition"
+            >
+              <source src="assets/videos/jetayu-goldenhour-flight.mp4" data-src="assets/videos/jetayu-goldenhour-flight.mp4" type="video/mp4">
+            </video>
+          </div>
 
           <div class="cinema-vignette" aria-hidden="true"></div>
 
           <div class="cinema-hud-top">
-            <span class="hud-tag">JETAYU // VTOL LIFTOFF</span>
-            <span class="hud-tag">2×2 CARBON AIRFRAME</span>
+            <span id="hero-hud-title" class="hud-tag">JETAYU // VTOL LIFTOFF</span>
+            <span id="hero-hud-sub" class="hud-tag">PART 01 / 02 · 2×2 CARBON AIRFRAME</span>
           </div>
 
           <div class="cinema-controls">
@@ -210,6 +225,8 @@
             </div>
 
             <div class="cinema-btn-group">
+              <button type="button" class="ctrl-icon-btn active" data-hero-reel="0">01 VTOL</button>
+              <button type="button" class="ctrl-icon-btn" data-hero-reel="1">02 Golden Hour</button>
               <button type="button" id="hero-play-btn" class="ctrl-icon-btn">Pause</button>
               <button type="button" id="hero-mute-btn" class="ctrl-icon-btn">Unmute</button>
               <button type="button" id="hero-fs-btn" class="ctrl-icon-btn">Fullscreen</button>
@@ -569,7 +586,6 @@
           <div class="subsystems-inner">
             <div class="sub-tabs" role="tablist" aria-label="Subsystem Specifications">
               <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-tab="tab-architecture">Architecture</button>
-              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-goldenhour">Golden-Hour Flight</button>
               <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-3view">3-View Blueprint</button>
               <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-compressor">Compressor</button>
               <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-pa1">Pã1 DCFPS</button>
@@ -589,47 +605,6 @@
               <div class="sub-copy">
                 <h3>Internal Airframe Architecture</h3>
                 <p>Complete structural cross-section outlining the forward EO/IR chin bay, dual carbon spar bulkheads at front and rear pod stations, central energy bay, and rear thermal management ducting.</p>
-              </div>
-            </div>
-
-            <!-- Moved inside Encrypted Vault: Golden-Hour Coastal Sunrise Flight Video -->
-            <div id="tab-goldenhour" class="sub-pane" role="tabpanel">
-              <div class="cinema-frame golden-frame">
-                <video
-                  id="goldenhour-video"
-                  muted
-                  loop
-                  playsinline
-                  preload="none"
-                  poster="assets/images/jetayu-goldenhour-poster.jpg"
-                  data-poster="assets/images/jetayu-goldenhour-poster.jpg"
-                  aria-label="Jetayu Hybrid-eVTOL Golden-Hour coastal sunrise vertical takeoff and mid-air transition to horizontal cruise flight"
-                >
-                  <source src="assets/videos/jetayu-goldenhour-flight.mp4" data-src="assets/videos/jetayu-goldenhour-flight.mp4" type="video/mp4">
-                </video>
-
-                <div class="cinema-vignette" aria-hidden="true"></div>
-
-                <div class="cinema-controls">
-                  <div class="cinema-phase-readout" aria-live="polite">
-                    <span id="gh-phase-code" class="phase-code">01 / SKYPORT ARMING</span>
-                    <span id="gh-phase-label">Coastal Rooftop Helipad Spool-Up &amp; Pod Initialization</span>
-                  </div>
-
-                  <div class="cinema-btn-group">
-                    <button type="button" id="gh-play-btn" class="ctrl-icon-btn">Play</button>
-                    <button type="button" id="gh-mute-btn" class="ctrl-icon-btn">Unmute</button>
-                    <button type="button" id="gh-fs-btn" class="ctrl-icon-btn">Fullscreen</button>
-                  </div>
-                </div>
-
-                <div class="cinema-progress" aria-hidden="true">
-                  <div id="gh-progress-fill" class="cinema-progress-fill"></div>
-                </div>
-              </div>
-              <div class="sub-copy">
-                <h3>Golden-Hour Flight Transition Sequence</h3>
-                <p>Classified flight envelope demonstration illustrating coastal skyport vertical liftoff (-90°), mid-air rotary wing-arm vector pitchover (-45°), and clean fixed-wing sunrise cruise (0°).</p>
               </div>
             </div>
 
@@ -894,8 +869,10 @@
         <img src="assets/images/jc-monogram.svg" alt="JC Monogram" class="monogram" width="56" height="17">
         <span style="font-family:var(--font-aero); font-size:0.65rem; letter-spacing:0.22em; color:#e2e8f0;">AEROSPACE</span>
       </div>
-      <span>HQ: BENGALURU, INDIA // PRANAV@JCAEROSPACE.IN</span>
-      <span>&copy; 2026 JC AEROSPACE PRIVATE LIMITED.</span>
+      <div class="footer-meta">
+        <span>HQ: BENGALURU, INDIA // PRANAV@JCAEROSPACE.IN</span>
+        <span>&copy; 2026 JC AEROSPACE PRIVATE LIMITED.</span>
+      </div>
     </div>
   </footer>
 
@@ -908,8 +885,8 @@
     <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
   </div>
 
-  <script src="assets/js/media-config.js?v=5"></script>
-  <script src="assets/js/main.js?v=5" defer></script>
-  <script type="module" src="assets/js/jetayu-3d.js?v=5"></script>
+  <script src="assets/js/media-config.js?v=6"></script>
+  <script src="assets/js/main.js?v=6" defer></script>
+  <script type="module" src="assets/js/jetayu-3d.js?v=6"></script>
 </body>
 </html>
