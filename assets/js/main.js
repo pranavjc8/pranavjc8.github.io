@@ -356,8 +356,86 @@ function initInquiryForm() {
   });
 }
 
+// 2B. Mission Application Short Videos (Lazy Viewport Autoplay + Play/Pause/Fullscreen + Azure CDN ready)
+function initMissionVideos() {
+  const cards = document.querySelectorAll('.mission-media');
+  if (!cards.length) return;
+
+  const videos = [];
+
+  cards.forEach((box) => {
+    const v = box.querySelector('video');
+    const playBtn = box.querySelector('[data-mission-play]');
+    const fsBtn = box.querySelector('[data-mission-fs]');
+    if (!v) return;
+
+    if (window.JC_CONFIG && window.JC_CONFIG.MEDIA_BASE_URL) {
+      const srcEl = v.querySelector('source');
+      if (srcEl && srcEl.dataset.src) {
+        srcEl.src = window.JC_CONFIG.media(srcEl.dataset.src);
+        v.load();
+      }
+      if (v.dataset.poster) {
+        v.poster = window.JC_CONFIG.media(v.dataset.poster);
+      }
+    }
+
+    const syncLbl = () => {
+      if (playBtn) playBtn.textContent = v.paused ? 'Play' : 'Pause';
+    };
+
+    v.addEventListener('play', syncLbl);
+    v.addEventListener('pause', syncLbl);
+
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        if (v.paused) {
+          v.dataset.userPaused = 'false';
+          const p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(syncLbl);
+        } else {
+          v.dataset.userPaused = 'true';
+          v.pause();
+        }
+      });
+    }
+
+    if (fsBtn) {
+      fsBtn.addEventListener('click', () => {
+        if (v.requestFullscreen) v.requestFullscreen();
+        else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+      });
+    }
+
+    syncLbl();
+    videos.push(v);
+  });
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target;
+          if (e.isIntersecting) {
+            if (v.dataset.userPaused !== 'true') {
+              if (v.preload === 'none') v.preload = 'metadata';
+              const p = v.play();
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            }
+          } else if (!v.paused) {
+            v.pause();
+          }
+        }
+      },
+      { threshold: 0.3 }
+    );
+    videos.forEach((v) => obs.observe(v));
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initHeroSequence();
+  initMissionVideos();
   initSubsystems();
   initInquiryForm();
 });
