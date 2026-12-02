@@ -2,7 +2,7 @@
  * JC AEROSPACE — Site Interactions, Seamless 2-Part Hero Cinema, Telemetry Lightbox & Inquiry
  */
 
-// 1. Mobile Navigation Drawer
+// 1. 3-Bar Navigation Drawer & Exclusive Restricted Engineering Vault Modal
 function toggleDrawer(forceState) {
   const drawer = document.getElementById('mobile-drawer');
   const overlay = document.getElementById('drawer-overlay');
@@ -13,12 +13,52 @@ function toggleDrawer(forceState) {
   drawer.setAttribute('aria-hidden', String(!open));
 }
 
+function openVaultModal(unlock = false) {
+  const modal = document.getElementById('subsystems');
+  const shell = document.getElementById('secure-container');
+  const errEl = document.getElementById('lock-error');
+  toggleDrawer(false);
+  if (!modal) return;
+  if (unlock && shell) {
+    shell.classList.add('unlocked');
+    if (errEl) errEl.style.opacity = '0';
+  }
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVaultModal() {
+  const modal = document.getElementById('subsystems');
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function requestVaultAccess() {
+  closeVaultModal();
+  toggleDrawer(false);
+  const topicSel = document.getElementById('inq-topic');
+  if (topicSel) topicSel.value = 'Technical Vault Clearance';
+}
+
 window.toggleDrawer = toggleDrawer;
+window.openVaultModal = openVaultModal;
+window.closeVaultModal = closeVaultModal;
+window.requestVaultAccess = requestVaultAccess;
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    toggleDrawer(false);
-    closeLightbox();
+    const lb = document.getElementById('blueprint-lightbox');
+    const vm = document.getElementById('subsystems');
+    if (lb && lb.classList.contains('open')) {
+      closeLightbox();
+    } else if (vm && vm.classList.contains('open')) {
+      closeVaultModal();
+    } else {
+      toggleDrawer(false);
+    }
   }
 });
 
@@ -48,9 +88,9 @@ const HERO_PLAYLIST = [
     isGolden: true,
     chapters: [
       { t: 0.0,  code: '01 / SKYPORT ARMING',    label: 'Coastal Rooftop Helipad Spool-Up & Pod Initialization' },
-      { t: 3.5,  code: '02 / VTOL ASCENT',       label: 'Vertical -90° Liftoff Against Golden-Hour Horizon' },
-      { t: 7.8,  code: '03 / VECTOR TRANSITION', label: 'Mid-Air Pod Pitchover (-90° → 0°) & Wing Lift Handover' },
-      { t: 12.2, code: '04 / SUNRISE CRUISE',    label: 'Clean Fixed-Wing Cruise Acceleration Over Coastal Sea' },
+      { t: 3.5,  code: '02 / VTOL ASCENT',       label: 'Vertical -90° Liftoff & Positive-Rate Gear Retraction' },
+      { t: 8.0,  code: '03 / VECTOR TRANSITION', label: 'Flush Belly Gear Stow & Mid-Air Pod Pitchover (-90° → 0°)' },
+      { t: 12.2, code: '04 / SUNRISE CRUISE',    label: 'Clean Zero-Drag Fixed-Wing Cruise Over Golden Sea' },
     ],
   },
 ];
@@ -232,6 +272,10 @@ function initSubsystems() {
   const errEl = document.getElementById('lock-error');
   const shell = document.getElementById('secure-container');
 
+  const drawerForm = document.getElementById('drawer-clearance-form');
+  const drawerInput = document.getElementById('drawer-clearance-code');
+  const drawerErr = document.getElementById('drawer-lock-error');
+
   if (form && input && shell) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -243,6 +287,22 @@ function initSubsystems() {
         if (errEl) errEl.style.opacity = '1';
         input.value = '';
         input.focus();
+      }
+    });
+  }
+
+  if (drawerForm && drawerInput) {
+    drawerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = drawerInput.value.trim().toUpperCase();
+      if (val === 'JC2026') {
+        if (drawerErr) drawerErr.style.opacity = '0';
+        drawerInput.value = '';
+        openVaultModal(true);
+      } else {
+        if (drawerErr) drawerErr.style.opacity = '1';
+        drawerInput.value = '';
+        drawerInput.focus();
       }
     });
   }

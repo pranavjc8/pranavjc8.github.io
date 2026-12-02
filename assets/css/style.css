@@ -342,8 +342,8 @@ button, input, textarea, select {
 .mobile-drawer {
   position: fixed;
   top: 0;
-  right: -320px;
-  width: 300px;
+  right: -340px;
+  width: 310px;
   max-width: 88vw;
   height: 100vh;
   z-index: 150;
@@ -352,6 +352,7 @@ button, input, textarea, select {
   padding: 24px;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
   transition: right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .mobile-drawer.open { right: 0; }
@@ -363,30 +364,165 @@ button, input, textarea, select {
   padding-bottom: 16px;
   margin-bottom: 24px;
   border-bottom: 1px solid var(--border-hairline);
+  flex-shrink: 0;
 }
 
 .drawer-links {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  flex-shrink: 0;
 }
 
 .drawer-links a {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-secondary);
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 0;
+  padding: 5px 0;
 }
 .drawer-links a:hover { color: var(--accent-cyan); }
 
 .drawer-links .idx {
   color: var(--text-muted);
   font-size: 0.68rem;
+}
+
+/* Exclusive 3-Bar Restricted Engineering Vault Panel */
+.drawer-vault-card {
+  background: rgba(11, 16, 26, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.drawer-vault-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.drawer-vault-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.drawer-vault-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.drawer-vault-gate {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-vault-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.drawer-vault-note {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+  margin-bottom: 12px;
+}
+
+.drawer-lock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.drawer-vault-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.drawer-vault-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.drawer-vault-link:hover {
+  color: #ffffff;
+}
+
+/* Full-Viewport Restricted Engineering Vault Overlay (Hidden from Main Page) */
+.vault-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  overflow-y: auto;
+  background: rgba(4, 6, 10, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.vault-modal.open {
+  display: block;
+}
+
+.vault-modal-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(5, 8, 14, 0.92);
+  border-bottom: 1px solid var(--border-hairline);
+  backdrop-filter: blur(12px);
+  padding: 14px 0;
+}
+
+.vault-modal-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.vault-modal-body {
+  padding: 40px 0 76px;
 }
 
 /* ==========================================================================
@@ -2043,7 +2179,6 @@ input[type="range"].eng-slider::-moz-range-thumb {
 @media (min-width: 1024px) {
   .desktop-nav { display: flex; }
   .nav-cta { display: inline-flex; }
-  .menu-toggle { display: none; }
   .hero-top { grid-template-columns: 1.25fr 0.95fr; gap: 40px; }
   .lab-grid { grid-template-columns: 1.55fr 1fr; align-items: stretch; }
   .viewport-shell { height: 640px; }

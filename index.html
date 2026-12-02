@@ -74,7 +74,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="stylesheet" href="assets/css/style.css?v=14">
 
   <!-- Three.js ES Module Import Map -->
   <script type="importmap">
@@ -109,14 +109,13 @@
       <nav class="desktop-nav" aria-label="Primary Navigation">
         <a href="#flight-profile">3D Flight Lab</a>
         <a href="#applications">Missions</a>
-        <a href="#subsystems">Telemetry</a>
         <a href="#arena">JC Arena</a>
         <a href="#contact">Organization</a>
       </nav>
 
       <div class="header-actions">
         <a href="#contact" class="btn btn-outline btn-sm nav-cta">Technical Brief</a>
-        <button type="button" class="menu-toggle" onclick="toggleDrawer()" aria-label="Open navigation menu">
+        <button type="button" class="menu-toggle" onclick="toggleDrawer()" aria-label="Open menu and Restricted Engineering Vault">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -127,11 +126,11 @@
     </div>
   </header>
 
-  <!-- Mobile Slide-Over Drawer -->
+  <!-- 3-Bar Slide-Over Navigation & Restricted Engineering Vault Drawer -->
   <div id="drawer-overlay" class="drawer-overlay" onclick="toggleDrawer(false)"></div>
-  <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label="Mobile Navigation">
+  <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label="System Navigation and Restricted Engineering Vault">
     <div class="drawer-header">
-      <span class="mono" style="font-size:0.72rem; letter-spacing:0.18em; color:var(--accent-cyan);">SYSTEM NAVIGATION</span>
+      <span class="mono" style="font-size:0.72rem; letter-spacing:0.18em; color:var(--accent-cyan);">SYSTEM MENU</span>
       <button type="button" class="menu-toggle" onclick="toggleDrawer(false)" aria-label="Close menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -143,9 +142,9 @@
       <a href="#hero" onclick="toggleDrawer(false)"><span class="idx">00</span> VTOL Reveal</a>
       <a href="#flight-profile" onclick="toggleDrawer(false)"><span class="idx">01</span> 3D Flight Lab</a>
       <a href="#applications" onclick="toggleDrawer(false)"><span class="idx">02</span> Mission Envelope</a>
-      <a href="#subsystems" onclick="toggleDrawer(false)"><span class="idx">03</span> Engineering Vault</a>
-      <a href="#arena" onclick="toggleDrawer(false)"><span class="idx">04</span> JC Arena</a>
-      <a href="#contact" onclick="toggleDrawer(false)"><span class="idx">05</span> Organization &amp; Inquiry</a>
+      <a href="#arena" onclick="toggleDrawer(false)"><span class="idx">03</span> JC Arena</a>
+      <a href="#contact" onclick="toggleDrawer(false)"><span class="idx">04</span> Organization &amp; Inquiry</a>
+      <a href="#subsystems" onclick="openVaultModal(); return false;"><span class="idx">05</span> Engineering Vault</a>
     </nav>
   </aside>
 
@@ -203,11 +202,11 @@
               muted
               playsinline
               preload="metadata"
-              poster="assets/images/jetayu-goldenhour-poster.jpg"
-              data-poster="assets/images/jetayu-goldenhour-poster.jpg"
-              aria-label="Part 2: Jetayu Hybrid-eVTOL Golden-Hour coastal sunrise vertical ascent and cruise transition"
+              poster="assets/images/jetayu-goldenhour-poster.jpg?v=3"
+              data-poster="assets/images/jetayu-goldenhour-poster.jpg?v=3"
+              aria-label="Part 2: Jetayu Hybrid-eVTOL Golden-Hour coastal sunrise vertical ascent, landing-gear retraction, and cruise transition"
             >
-              <source src="assets/videos/jetayu-goldenhour-flight.mp4" data-src="assets/videos/jetayu-goldenhour-flight.mp4" type="video/mp4">
+              <source src="assets/videos/jetayu-goldenhour-flight.mp4?v=3" data-src="assets/videos/jetayu-goldenhour-flight.mp4?v=3" type="video/mp4">
             </video>
           </div>
 
@@ -501,8 +500,8 @@
         <div class="mission-grid">
           <article class="mission-card">
             <div class="mission-media">
-              <video muted loop playsinline preload="none" poster="assets/images/mission-01-ladakh-bellydrop-poster.jpg?v=3" data-poster="assets/images/mission-01-ladakh-bellydrop-poster.jpg?v=3" aria-label="Jetayu Ladakh Indian Army forward outpost mechanized belly-bay tactical cargo drop">
-                <source src="assets/videos/mission-01-ladakh-bellydrop.mp4?v=3" data-src="assets/videos/mission-01-ladakh-bellydrop.mp4?v=3" type="video/mp4">
+              <video muted loop playsinline preload="none" poster="assets/images/mission-01-ladakh-bellydrop-poster.jpg?v=4" data-poster="assets/images/mission-01-ladakh-bellydrop-poster.jpg?v=4" aria-label="Jetayu Ladakh Indian Army forward outpost mechanized belly-bay tactical cargo drop">
+                <source src="assets/videos/mission-01-ladakh-bellydrop.mp4?v=4" data-src="assets/videos/mission-01-ladakh-bellydrop.mp4?v=4" type="video/mp4">
               </video>
               <div class="mission-media-vignette" aria-hidden="true"></div>
               <span class="mission-media-tag">MISSION 01 // LADAKH BELLY-BAY DROP</span>
@@ -526,8 +525,8 @@
 
           <article class="mission-card">
             <div class="mission-media">
-              <video muted loop playsinline preload="none" poster="assets/images/mission-02-monsoon-relief-poster.jpg?v=3" data-poster="assets/images/mission-02-monsoon-relief-poster.jpg?v=3" aria-label="Jetayu NDRF monsoon flood disaster medical supply belly-bay drop onto rural Indian rooftop">
-                <source src="assets/videos/mission-02-monsoon-relief.mp4?v=3" data-src="assets/videos/mission-02-monsoon-relief.mp4?v=3" type="video/mp4">
+              <video muted loop playsinline preload="none" poster="assets/images/mission-02-monsoon-relief-poster.jpg?v=4" data-poster="assets/images/mission-02-monsoon-relief-poster.jpg?v=4" aria-label="Jetayu NDRF monsoon flood disaster medical supply belly-bay drop onto rural Indian rooftop">
+                <source src="assets/videos/mission-02-monsoon-relief.mp4?v=4" data-src="assets/videos/mission-02-monsoon-relief.mp4?v=4" type="video/mp4">
               </video>
               <div class="mission-media-vignette" aria-hidden="true"></div>
               <span class="mission-media-tag">MISSION 02 // MONSOON MEDICAL RELIEF</span>
@@ -551,8 +550,8 @@
 
           <article class="mission-card">
             <div class="mission-media">
-              <video muted loop playsinline preload="none" poster="assets/images/mission-03-northeast-logistics-poster.jpg?v=3" data-poster="assets/images/mission-03-northeast-logistics-poster.jpg?v=3" aria-label="Jetayu Northeast India mountain outpost autonomous belly-bay logistics parcel drop">
-                <source src="assets/videos/mission-03-northeast-logistics.mp4?v=3" data-src="assets/videos/mission-03-northeast-logistics.mp4?v=3" type="video/mp4">
+              <video muted loop playsinline preload="none" poster="assets/images/mission-03-northeast-logistics-poster.jpg?v=4" data-poster="assets/images/mission-03-northeast-logistics-poster.jpg?v=4" aria-label="Jetayu Northeast India mountain outpost autonomous belly-bay logistics parcel drop">
+                <source src="assets/videos/mission-03-northeast-logistics.mp4?v=4" data-src="assets/videos/mission-03-northeast-logistics.mp4?v=4" type="video/mp4">
               </video>
               <div class="mission-media-vignette" aria-hidden="true"></div>
               <span class="mission-media-tag">MISSION 03 // BELLY-BAY CARGO DROP</span>
@@ -576,8 +575,8 @@
 
           <article class="mission-card">
             <div class="mission-media">
-              <video muted loop playsinline preload="none" poster="assets/images/mission-04-ongc-offshore-poster.jpg?v=3" data-poster="assets/images/mission-04-ongc-offshore-poster.jpg?v=3" aria-label="Jetayu Arabian Sea ONGC offshore platform helideck critical spares delivery">
-                <source src="assets/videos/mission-04-ongc-offshore.mp4?v=3" data-src="assets/videos/mission-04-ongc-offshore.mp4?v=3" type="video/mp4">
+              <video muted loop playsinline preload="none" poster="assets/images/mission-04-ongc-offshore-poster.jpg?v=4" data-poster="assets/images/mission-04-ongc-offshore-poster.jpg?v=4" aria-label="Jetayu Arabian Sea ONGC offshore platform helideck critical spares delivery">
+                <source src="assets/videos/mission-04-ongc-offshore.mp4?v=4" data-src="assets/videos/mission-04-ongc-offshore.mp4?v=4" type="video/mp4">
               </video>
               <div class="mission-media-vignette" aria-hidden="true"></div>
               <span class="mission-media-tag">MISSION 04 // ARABIAN SEA OFFSHORE</span>
@@ -601,8 +600,8 @@
 
           <article class="mission-card mission-featured">
             <div class="mission-media">
-              <video muted loop playsinline preload="none" poster="assets/images/mission-05-mining-pickup-poster.jpg?v=3" data-poster="assets/images/mission-05-mining-pickup-poster.jpg?v=3" aria-label="Jetayu Indian open-pit mine autonomous belly-bay winch pickup and extraction">
-                <source src="assets/videos/mission-05-mining-pickup.mp4?v=3" data-src="assets/videos/mission-05-mining-pickup.mp4?v=3" type="video/mp4">
+              <video muted loop playsinline preload="none" poster="assets/images/mission-05-mining-pickup-poster.jpg?v=4" data-poster="assets/images/mission-05-mining-pickup-poster.jpg?v=4" aria-label="Jetayu Indian open-pit mine autonomous belly-bay winch pickup and extraction">
+                <source src="assets/videos/mission-05-mining-pickup.mp4?v=4" data-src="assets/videos/mission-05-mining-pickup.mp4?v=4" type="video/mp4">
               </video>
               <div class="mission-media-vignette" aria-hidden="true"></div>
               <span class="mission-media-tag">MISSION 05 // OPEN-PIT MINE PICKUP</span>
@@ -624,191 +623,6 @@
               </div>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         SECTION 03 — SUBSYSTEM TELEMETRY (FULL-FRAME FIT + ZOOM LIGHTBOX)
-         =================================================================== -->
-    <section id="subsystems" class="section-block">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">
-            <span class="sec-num">03</span>
-            ENGINEERING DATA VAULT
-          </div>
-          <h2 class="section-title">Subsystem Telemetry &amp; Architecture</h2>
-          <p class="section-desc">
-            Detailed internal schematics, mixed-flow compressor specifications, and energy-core architecture are available to verified partners and engineering reviewers. Click any schematic to inspect full-screen.
-          </p>
-        </div>
-
-        <div id="secure-container" class="secure-shell">
-          <div id="lock-screen" class="lock-screen">
-            <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-            </svg>
-            <h3 class="mono" style="font-size:1.05rem; letter-spacing:0.2em; text-transform:uppercase; color:#ffffff;">Restricted Engineering Vault</h3>
-            <p style="font-size:0.86rem; color:var(--text-secondary); max-width:440px; margin-top:8px;">
-              Enter your partner clearance code to view full-frame subsystem schematics, or request review access below.
-            </p>
-            <form id="clearance-form" class="lock-form">
-              <label for="clearance-code" class="skip-link">Clearance Code</label>
-              <input id="clearance-code" type="password" class="eng-input" placeholder="ENTER CLEARANCE CODE" autocomplete="off">
-              <button type="submit" class="btn btn-accent">Decrypt</button>
-            </form>
-            <p id="lock-error" class="lock-error" role="alert">ACCESS DENIED — INVALID CLEARANCE CODE.</p>
-          </div>
-
-          <div class="subsystems-inner">
-            <div class="sub-tabs" role="tablist" aria-label="Subsystem Specifications">
-              <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-tab="tab-architecture">Architecture</button>
-              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-3view">3-View Blueprint</button>
-              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-compressor">Compressor</button>
-              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-pa1">Pã1 DCFPS</button>
-              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-propeller">Propeller</button>
-              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-wings">Morphing Wings</button>
-              <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-energy">Energy Core</button>
-            </div>
-
-            <div id="tab-architecture" class="sub-pane active" role="tabpanel">
-              <div class="sub-visual">
-                <div class="sub-visual-tools">
-                  <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
-                  <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
-                </div>
-                <img src="assets/images/telemetry/architecture.webp" data-src="assets/images/telemetry/architecture.webp" alt="Jetayu hybrid-eVTOL internal cross-section architecture schematic (2.7K HD)" loading="lazy" width="2760" height="1504">
-              </div>
-              <div class="sub-copy">
-                <h3>Internal Airframe Architecture</h3>
-                <p>Complete structural cross-section outlining the forward EO/IR chin bay, dual carbon spar bulkheads at front and rear pod stations, central energy bay, and rear thermal management ducting.</p>
-              </div>
-            </div>
-
-            <!-- Moved inside Encrypted Vault: Orthographic 3-View Engineering Blueprints -->
-            <div id="tab-3view" class="sub-pane" role="tabpanel">
-              <div class="blueprint-grid">
-                <figure class="ortho-box">
-                  <div class="ortho-meta"><span>VIEW A · PLANFORM</span><span>TOP ORTHO</span></div>
-                  <div class="ortho-img-wrap">
-                    <img src="assets/images/jetayu-ortho-top.png" data-src="assets/images/jetayu-ortho-top.png" alt="Jetayu Hybrid-eVTOL top orthographic view showing staggered front and rear Pã1 ducted pods and swept wing" loading="lazy" width="1400" height="1050">
-                  </div>
-                </figure>
-
-                <figure class="ortho-box">
-                  <div class="ortho-meta"><span>VIEW B · ELEVATION</span><span>SIDE ORTHO</span></div>
-                  <div class="ortho-img-wrap">
-                    <img src="assets/images/jetayu-ortho-side.png" data-src="assets/images/jetayu-ortho-side.png" alt="Jetayu Hybrid-eVTOL side elevation view showing blended carbon fuselage, shark canards, landing gear, and canted V-tail" loading="lazy" width="1400" height="700">
-                  </div>
-                </figure>
-
-                <figure class="ortho-box">
-                  <div class="ortho-meta"><span>VIEW C · FRONTAL</span><span>FRONT ORTHO</span></div>
-                  <div class="ortho-img-wrap">
-                    <img src="assets/images/jetayu-ortho-front.png" data-src="assets/images/jetayu-ortho-front.png" alt="Jetayu Hybrid-eVTOL frontal view showing 5-bay chin intake, staggered Pã1 ducts, and 5-blade rotors" loading="lazy" width="1400" height="700">
-                  </div>
-                </figure>
-              </div>
-
-              <div class="dims-bar" style="margin-top:4px;">
-                <div class="dim-item">
-                  <span class="dk">Pod Architecture</span>
-                  <span class="dv">4× Ø651 mm Pã1</span>
-                </div>
-                <div class="dim-item">
-                  <span class="dk">Rotor Diameter</span>
-                  <span class="dv">Ø460 mm (5-Blade)</span>
-                </div>
-                <div class="dim-item">
-                  <span class="dk">Thrust Datum</span>
-                  <span class="dv">25% MAC Balanced</span>
-                </div>
-                <div class="dim-item">
-                  <span class="dk">Demonstrator MTOW</span>
-                  <span class="dv">35 kg Class</span>
-                </div>
-                <div class="dim-item">
-                  <span class="dk">Cruise Speed (Testbed)</span>
-                  <span class="dv">~95 km/h (26 m/s)</span>
-                </div>
-                <div class="dim-item">
-                  <span class="dk">V-Tail Cant</span>
-                  <span class="dv">34° Outward</span>
-                </div>
-              </div>
-            </div>
-
-            <div id="tab-compressor" class="sub-pane" role="tabpanel">
-              <div class="sub-visual">
-                <div class="sub-visual-tools">
-                  <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
-                  <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
-                </div>
-                <img src="assets/images/telemetry/compressor.webp" data-src="assets/images/telemetry/compressor.webp" alt="Mixed-flow titanium compressor assembly schematic (2.8K HD)" loading="lazy" width="2816" height="1536">
-              </div>
-              <div class="sub-copy">
-                <h3>Mixed-Flow Compressor Core</h3>
-                <p>High-RPM titanium mixed-flow impeller designed for pressurized fluidic boundary-layer injection and Coanda thrust augmentation across the Pã1 nacelle manifold.</p>
-              </div>
-            </div>
-
-            <div id="tab-pa1" class="sub-pane" role="tabpanel">
-              <div class="sub-visual">
-                <div class="sub-visual-tools">
-                  <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
-                  <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
-                </div>
-                <img src="assets/images/telemetry/pa1-dcfps.webp" data-src="assets/images/telemetry/pa1-dcfps.webp" alt="Pã1 ducted fluidic propulsion pod technical render (2.6K HD)" loading="lazy" width="2612" height="1632">
-              </div>
-              <div class="sub-copy">
-                <h3>Pã1 Ducted Propulsion Pods</h3>
-                <p>Shrouded Ø651 mm carbon nacelles combining 5-blade rotor thrust with Coanda fluidic entrainment and 6-vane stator flow straightening for superior hover disk efficiency and reduced acoustic radiation.</p>
-              </div>
-            </div>
-
-            <div id="tab-propeller" class="sub-pane" role="tabpanel">
-              <div class="sub-visual">
-                <div class="sub-visual-tools">
-                  <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
-                  <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
-                </div>
-                <img src="assets/images/telemetry/propeller.webp" data-src="assets/images/telemetry/propeller.webp" alt="Carbon-fiber propeller blade geometry and twist analysis (2.8K HD)" loading="lazy" width="2816" height="1536">
-              </div>
-              <div class="sub-copy">
-                <h3>Solid CVPM Propeller Blades</h3>
-                <p>Precision-molded 5-blade carbon rotors with collective variable pitch from 15° high-lift hover to 30° cruise and windmilling kinetic recovery — fully sealed inside a solid spinner assembly.</p>
-              </div>
-            </div>
-
-            <div id="tab-wings" class="sub-pane" role="tabpanel">
-              <div class="sub-visual">
-                <div class="sub-visual-tools">
-                  <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
-                  <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
-                </div>
-                <img src="assets/images/telemetry/morphing-wings.webp" data-src="assets/images/telemetry/morphing-wings.webp" alt="Adaptive morphing wing transition geometry (2.4K HD)" loading="lazy" width="2400" height="1788">
-              </div>
-              <div class="sub-copy">
-                <h3>Adaptive Wing &amp; Rotary Arm Geometry</h3>
-                <p>High-aspect-ratio swept carbon wing planform with upturned crescent winglets and blended rotary pod arms minimizing vertical downwash drag during hover while maximizing cruise lift-to-drag ratio.</p>
-              </div>
-            </div>
-
-            <div id="tab-energy" class="sub-pane" role="tabpanel">
-              <div class="sub-visual">
-                <div class="sub-visual-tools">
-                  <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
-                  <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
-                </div>
-                <img src="assets/images/telemetry/energy-core.webp" data-src="assets/images/telemetry/energy-core.webp" alt="16S silicon-anode hybrid energy core module (2.8K HD)" loading="lazy" width="2816" height="1536">
-              </div>
-              <div class="sub-copy">
-                <h3>Hybrid Energy Core</h3>
-                <p>High-energy-density 16S silicon-anode battery architecture paired with APU generation and mid-flight kinetic energy recovery via windmilling propellers during descent and cruise segments.</p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -838,13 +652,13 @@
     </section>
 
     <!-- ===================================================================
-         SECTION 04 — CORPORATE REGISTRY, CONTACT & TECHNICAL INQUIRY
+         SECTION 03 — CORPORATE REGISTRY, CONTACT & TECHNICAL INQUIRY
          =================================================================== -->
     <section id="contact" class="section-block">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">
-            <span class="sec-num">04</span>
+            <span class="sec-num">03</span>
             CORPORATE REGISTRY &amp; PARTNERSHIPS
           </div>
           <h2 class="section-title">Organization Details &amp; Technical Inquiry</h2>
@@ -954,6 +768,198 @@
     </div>
   </footer>
 
+  <!-- Hidden Restricted Engineering Vault Modal (Accessible ONLY via 3-Bar Menu) -->
+  <section id="subsystems" class="vault-modal" aria-hidden="true" role="dialog" aria-label="Restricted Engineering Data Vault">
+    <div class="vault-modal-topbar">
+      <div class="container vault-modal-topbar-inner">
+        <span class="mono" style="font-size:0.72rem; letter-spacing:0.18em; color:var(--accent-cyan);">
+          RESTRICTED ENGINEERING DATA VAULT // PARTNER ACCESS
+        </span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeVaultModal()">Close Vault [ESC]</button>
+      </div>
+    </div>
+
+    <div class="container vault-modal-body">
+      <div class="section-header">
+        <div class="section-kicker">
+          <span class="sec-num">VAULT</span>
+          ENGINEERING DATA VAULT
+        </div>
+        <h2 class="section-title">Subsystem Telemetry &amp; Architecture</h2>
+        <p class="section-desc">
+          Detailed internal schematics, mixed-flow compressor specifications, and energy-core architecture are available to verified partners and engineering reviewers. Click any schematic to inspect full-screen.
+        </p>
+      </div>
+
+      <div id="secure-container" class="secure-shell">
+        <div id="lock-screen" class="lock-screen">
+          <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <h3 class="mono" style="font-size:1.05rem; letter-spacing:0.2em; text-transform:uppercase; color:#ffffff;">Restricted Engineering Vault</h3>
+          <p style="font-size:0.86rem; color:var(--text-secondary); max-width:440px; margin-top:8px;">
+            Enter your partner clearance code to view full-frame subsystem schematics, or request review access below.
+          </p>
+          <form id="clearance-form" class="lock-form">
+            <label for="clearance-code" class="skip-link">Clearance Code</label>
+            <input id="clearance-code" type="password" class="eng-input" placeholder="ENTER CLEARANCE CODE" autocomplete="off">
+            <button type="submit" class="btn btn-accent">Decrypt</button>
+          </form>
+          <p id="lock-error" class="lock-error" role="alert">ACCESS DENIED — INVALID CLEARANCE CODE.</p>
+          <a href="#contact" class="drawer-vault-link" style="margin-top:8px;" onclick="requestVaultAccess()">Request Partner Clearance →</a>
+        </div>
+
+        <div class="subsystems-inner">
+          <div class="sub-tabs" role="tablist" aria-label="Subsystem Specifications">
+            <button type="button" class="sub-tab-btn active" role="tab" aria-selected="true" data-sub-tab="tab-architecture">Architecture</button>
+            <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-3view">3-View Blueprint</button>
+            <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-compressor">Compressor</button>
+            <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-pa1">Pã1 DCFPS</button>
+            <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-propeller">Propeller</button>
+            <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-wings">Morphing Wings</button>
+            <button type="button" class="sub-tab-btn" role="tab" aria-selected="false" data-sub-tab="tab-energy">Energy Core</button>
+          </div>
+
+          <div id="tab-architecture" class="sub-pane active" role="tabpanel">
+            <div class="sub-visual">
+              <div class="sub-visual-tools">
+                <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
+                <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
+              </div>
+              <img src="assets/images/telemetry/architecture.webp" data-src="assets/images/telemetry/architecture.webp" alt="Jetayu hybrid-eVTOL internal cross-section architecture schematic (2.7K HD)" loading="lazy" width="2760" height="1504">
+            </div>
+            <div class="sub-copy">
+              <h3>Internal Airframe Architecture</h3>
+              <p>Complete structural cross-section outlining the forward EO/IR chin bay, dual carbon spar bulkheads at front and rear pod stations, central energy bay, and rear thermal management ducting.</p>
+            </div>
+          </div>
+
+          <div id="tab-3view" class="sub-pane" role="tabpanel">
+            <div class="blueprint-grid">
+              <figure class="ortho-box">
+                <div class="ortho-meta"><span>VIEW A · PLANFORM</span><span>TOP ORTHO</span></div>
+                <div class="ortho-img-wrap">
+                  <img src="assets/images/jetayu-ortho-top.png" data-src="assets/images/jetayu-ortho-top.png" alt="Jetayu Hybrid-eVTOL top orthographic view showing staggered front and rear Pã1 ducted pods and swept wing" loading="lazy" width="1400" height="1050">
+                </div>
+              </figure>
+
+              <figure class="ortho-box">
+                <div class="ortho-meta"><span>VIEW B · ELEVATION</span><span>SIDE ORTHO</span></div>
+                <div class="ortho-img-wrap">
+                  <img src="assets/images/jetayu-ortho-side.png" data-src="assets/images/jetayu-ortho-side.png" alt="Jetayu Hybrid-eVTOL side elevation view showing blended carbon fuselage, shark canards, landing gear, and canted V-tail" loading="lazy" width="1400" height="700">
+                </div>
+              </figure>
+
+              <figure class="ortho-box">
+                <div class="ortho-meta"><span>VIEW C · FRONTAL</span><span>FRONT ORTHO</span></div>
+                <div class="ortho-img-wrap">
+                  <img src="assets/images/jetayu-ortho-front.png" data-src="assets/images/jetayu-ortho-front.png" alt="Jetayu Hybrid-eVTOL frontal view showing 5-bay chin intake, staggered Pã1 ducts, and 5-blade rotors" loading="lazy" width="1400" height="700">
+                </div>
+              </figure>
+            </div>
+
+            <div class="dims-bar" style="margin-top:4px;">
+              <div class="dim-item">
+                <span class="dk">Pod Architecture</span>
+                <span class="dv">4× Ø651 mm Pã1</span>
+              </div>
+              <div class="dim-item">
+                <span class="dk">Rotor Diameter</span>
+                <span class="dv">Ø460 mm (5-Blade)</span>
+              </div>
+              <div class="dim-item">
+                <span class="dk">Thrust Datum</span>
+                <span class="dv">25% MAC Balanced</span>
+              </div>
+              <div class="dim-item">
+                <span class="dk">Demonstrator MTOW</span>
+                <span class="dv">35 kg Class</span>
+              </div>
+              <div class="dim-item">
+                <span class="dk">Cruise Speed (Testbed)</span>
+                <span class="dv">~95 km/h (26 m/s)</span>
+              </div>
+              <div class="dim-item">
+                <span class="dk">V-Tail Cant</span>
+                <span class="dv">34° Outward</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-compressor" class="sub-pane" role="tabpanel">
+            <div class="sub-visual">
+              <div class="sub-visual-tools">
+                <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
+                <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
+              </div>
+              <img src="assets/images/telemetry/compressor.webp" data-src="assets/images/telemetry/compressor.webp" alt="Mixed-flow titanium compressor assembly schematic (2.8K HD)" loading="lazy" width="2816" height="1536">
+            </div>
+            <div class="sub-copy">
+              <h3>Mixed-Flow Compressor Core</h3>
+              <p>High-RPM titanium mixed-flow impeller designed for pressurized fluidic boundary-layer injection and Coanda thrust augmentation across the Pã1 nacelle manifold.</p>
+            </div>
+          </div>
+
+          <div id="tab-pa1" class="sub-pane" role="tabpanel">
+            <div class="sub-visual">
+              <div class="sub-visual-tools">
+                <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
+                <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
+              </div>
+              <img src="assets/images/telemetry/pa1-dcfps.webp" data-src="assets/images/telemetry/pa1-dcfps.webp" alt="Pã1 ducted fluidic propulsion pod technical render (2.6K HD)" loading="lazy" width="2612" height="1632">
+            </div>
+            <div class="sub-copy">
+              <h3>Pã1 Ducted Propulsion Pods</h3>
+              <p>Shrouded Ø651 mm carbon nacelles combining 5-blade rotor thrust with Coanda fluidic entrainment and 6-vane stator flow straightening for superior hover disk efficiency and reduced acoustic radiation.</p>
+            </div>
+          </div>
+
+          <div id="tab-propeller" class="sub-pane" role="tabpanel">
+            <div class="sub-visual">
+              <div class="sub-visual-tools">
+                <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
+                <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
+              </div>
+              <img src="assets/images/telemetry/propeller.webp" data-src="assets/images/telemetry/propeller.webp" alt="Carbon-fiber propeller blade geometry and twist analysis (2.8K HD)" loading="lazy" width="2816" height="1536">
+            </div>
+            <div class="sub-copy">
+              <h3>Solid CVPM Propeller Blades</h3>
+              <p>Precision-molded 5-blade carbon rotors with collective variable pitch from 15° high-lift hover to 30° cruise and windmilling kinetic recovery — fully sealed inside a solid spinner assembly.</p>
+            </div>
+          </div>
+
+          <div id="tab-wings" class="sub-pane" role="tabpanel">
+            <div class="sub-visual">
+              <div class="sub-visual-tools">
+                <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
+                <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
+              </div>
+              <img src="assets/images/telemetry/morphing-wings.webp" data-src="assets/images/telemetry/morphing-wings.webp" alt="Adaptive morphing wing transition geometry (2.4K HD)" loading="lazy" width="2400" height="1788">
+            </div>
+            <div class="sub-copy">
+              <h3>Adaptive Wing &amp; Rotary Arm Geometry</h3>
+              <p>High-aspect-ratio swept carbon wing planform with upturned crescent winglets and blended rotary pod arms minimizing vertical downwash drag during hover while maximizing cruise lift-to-drag ratio.</p>
+            </div>
+          </div>
+
+          <div id="tab-energy" class="sub-pane" role="tabpanel">
+            <div class="sub-visual">
+              <div class="sub-visual-tools">
+                <button type="button" class="sub-tool-btn" data-fit-toggle>Fill Frame</button>
+                <button type="button" class="sub-tool-btn" data-zoom-btn>Expand ⤢</button>
+              </div>
+              <img src="assets/images/telemetry/energy-core.webp" data-src="assets/images/telemetry/energy-core.webp" alt="16S silicon-anode hybrid energy core module (2.8K HD)" loading="lazy" width="2816" height="1536">
+            </div>
+            <div class="sub-copy">
+              <h3>Hybrid Energy Core</h3>
+              <p>High-energy-density 16S silicon-anode battery architecture paired with APU generation and mid-flight kinetic energy recovery via windmilling propellers during descent and cruise segments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Fullscreen Blueprint Lightbox Modal -->
   <div id="blueprint-lightbox" class="blueprint-lightbox" aria-hidden="true" role="dialog" aria-label="Full-Screen Schematic Viewer" onclick="closeLightbox()">
     <div class="lightbox-bar" onclick="event.stopPropagation()">
@@ -964,7 +970,7 @@
   </div>
 
   <script src="assets/js/media-config.js?v=7"></script>
-  <script src="assets/js/main.js?v=7" defer></script>
-  <script type="module" src="assets/js/jetayu-3d.js?v=7"></script>
+  <script src="assets/js/main.js?v=9" defer></script>
+  <script type="module" src="assets/js/jetayu-3d.js?v=9"></script>
 </body>
 </html>

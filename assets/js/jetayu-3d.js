@@ -328,7 +328,7 @@ class JetayuFlightLab {
     setProgress(15, 'Loading RTX Carbon-Fiber Model...');
 
     gltfLoader.load(
-      mediaUrl('assets/models/jetayu-mk5.glb?v=5'),
+      mediaUrl('assets/models/jetayu-mk5.glb?v=7'),
       (gltf) => {
         const model = gltf.scene;
         const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
