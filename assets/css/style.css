@@ -89,7 +89,7 @@ button, input, textarea, select {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 10px;
 }
 
 @media (min-width: 640px) {
@@ -1013,8 +1013,9 @@ button, input, textarea, select {
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   overflow: hidden;
-  min-height: 340px;
-  height: 380px;
+  min-height: 440px;
+  height: 58vh;
+  max-height: 560px;
   display: flex;
   flex-direction: column;
 }
@@ -1023,6 +1024,7 @@ button, input, textarea, select {
   .viewport-shell {
     min-height: 480px;
     height: 580px;
+    max-height: none;
   }
 }
 
@@ -1079,72 +1081,7 @@ button, input, textarea, select {
   }
 }
 
-/* Compact Airframe Dimensions Box inline next to 3/4 Hangar camera preset */
-.vp-dims-box {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 8px;
-  background: rgba(5, 7, 10, 0.82);
-  border: 1px solid rgba(56, 189, 248, 0.34);
-  border-radius: 3px;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  pointer-events: auto;
-  flex-shrink: 0;
-  white-space: nowrap;
-}
 
-.vp-dims-box .dim-item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 3px;
-  line-height: 1.1;
-}
-
-.vp-dims-box .dim-k {
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-cyan);
-}
-
-.vp-dims-box .dim-v {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #f8fafc;
-}
-
-.vp-dims-box .dim-sep {
-  width: 1px;
-  height: 11px;
-  background: rgba(148, 163, 184, 0.28);
-}
-
-@media (max-width: 767px) {
-  .vp-hud-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-  .vp-camera-bar {
-    margin-left: 0;
-    width: 100%;
-  }
-}
-
-@media (min-width: 768px) {
-  .vp-hud-top {
-    justify-content: flex-end;
-    gap: 8px;
-  }
-  .vp-camera-bar {
-    margin-left: 0;
-  }
-}
 
 .estimator-footnote {
   margin-top: 12px;
@@ -1264,6 +1201,31 @@ button, input, textarea, select {
   color: #ffffff;
   border-color: var(--accent-cyan);
   background: rgba(56, 189, 248, 0.14);
+}
+
+@media (max-width: 767px) {
+  .vp-hud-top {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    justify-content: center;
+  }
+  .vp-camera-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin-left: 0;
+    overflow: visible;
+  }
+  .vp-camera-bar .cam-pill {
+    flex: 1 1 30%;
+    text-align: center;
+    padding: 6px 6px;
+    font-size: 0.59rem;
+    letter-spacing: 0.06em;
+  }
 }
 
 .vp-hud-bottom {
