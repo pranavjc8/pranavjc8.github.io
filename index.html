@@ -10,9 +10,13 @@
   <meta name="theme-color" content="#05070a">
   <link rel="canonical" href="https://jcaerospace.in/">
 
-  <!-- Favicons -->
-  <link rel="icon" type="image/png" href="assets/images/favicon.png">
-  <link rel="apple-touch-icon" href="assets/images/jc-emblem.png">
+  <!-- Favicons (Google Search requires multiples of 48px + root /favicon.ico) -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <!-- Open Graph / LinkedIn / WhatsApp Preview -->
   <meta property="og:type" content="website">
@@ -42,7 +46,12 @@
         "name": "JC Aerospace Private Limited",
         "alternateName": "JC Aerospace",
         "url": "https://jcaerospace.in/",
-        "logo": "https://jcaerospace.in/assets/images/jc-emblem.png",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://jcaerospace.in/assets/images/favicon-512x512.png",
+          "width": 512,
+          "height": 512
+        },
         "email": "pranav@jcaerospace.in",
         "telephone": "+91-86607-34236",
         "foundingDate": "2026-05-14",
