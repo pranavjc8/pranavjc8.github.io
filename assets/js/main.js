@@ -393,16 +393,21 @@ function initInquiryForm() {
       : JC_SHEETS_CRM_URL;
 
     const isAppsScript = endpoint.includes('script.google.com');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
 
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
+        mode: isAppsScript ? 'no-cors' : 'cors',
         redirect: 'follow',
+        signal: controller.signal,
         headers: isAppsScript
           ? { 'Content-Type': 'text/plain;charset=utf-8' }
           : { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ name, email, topic, message }),
       });
+      clearTimeout(timer);
       if (res.ok || res.type === 'opaque') {
         statusEl.textContent = 'Inquiry logged. Our engineering team will respond shortly.';
         form.reset();
@@ -410,6 +415,7 @@ function initInquiryForm() {
       }
       throw new Error('Relay unavailable');
     } catch {
+      clearTimeout(timer);
       const subject = encodeURIComponent(`[JC Aerospace] ${topic} — ${name}`);
       const body = encodeURIComponent(`From: ${name} (${email})\nTopic: ${topic}\n\n${message}`);
       window.location.href = `mailto:pranav@jcaerospace.in?subject=${subject}&body=${body}`;
