@@ -74,7 +74,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=14">
+  <link rel="stylesheet" href="assets/css/style.css?v=24">
 
   <!-- Three.js ES Module Import Map -->
   <script type="importmap">
@@ -144,7 +144,6 @@
       <a href="#applications" onclick="toggleDrawer(false)"><span class="idx">02</span> Mission Envelope</a>
       <a href="#arena" onclick="toggleDrawer(false)"><span class="idx">03</span> JC Arena</a>
       <a href="#contact" onclick="toggleDrawer(false)"><span class="idx">04</span> Organization &amp; Inquiry</a>
-      <a href="#subsystems" onclick="openVaultModal(); return false;"><span class="idx">05</span> Engineering Vault</a>
     </nav>
   </aside>
 
@@ -170,7 +169,7 @@
 
           <div>
             <p class="hero-summary">
-              Engineered in Bengaluru by <strong>JC Aerospace Private Limited</strong>, Jetayu combines four counter-rotating Pã1 ducted propulsion pods, solid collective-pitch rotors, and swept fixed-wing aerodynamics to transition seamlessly from vertical takeoff to high-efficiency forward cruise.
+              Engineered in Bengaluru by <strong>JC Aerospace Private Limited</strong> (incubated at <strong>Dayananda Sagar College of Engineering, DSCE</strong>), Jetayu combines four counter-rotating Pã1 ducted propulsion pods, solid collective-pitch rotors, and swept fixed-wing aerodynamics to transition seamlessly from vertical takeoff to high-efficiency forward cruise.
             </p>
             <div class="hero-cta-row">
               <a href="#flight-lab" class="btn btn-primary" data-launch-3d>Launch 3D Flight Lab ↓</a>
@@ -227,7 +226,6 @@
               <button type="button" class="ctrl-icon-btn active" data-hero-reel="0">01 VTOL</button>
               <button type="button" class="ctrl-icon-btn" data-hero-reel="1">02 Golden Hour</button>
               <button type="button" id="hero-play-btn" class="ctrl-icon-btn">Pause</button>
-              <button type="button" id="hero-mute-btn" class="ctrl-icon-btn">Unmute</button>
               <button type="button" id="hero-fs-btn" class="ctrl-icon-btn">Fullscreen</button>
             </div>
           </div>
@@ -242,12 +240,12 @@
           <div class="spec-cell">
             <div class="spec-label">Propulsion Architecture</div>
             <div class="spec-value">4× Pã1 Ducted Pods</div>
-            <div class="spec-note">Ø651 mm carbon nacelles · 0° to -90° tilt</div>
+            <div class="spec-note">Carbon nacelles · 0° to -90° tilt</div>
           </div>
           <div class="spec-cell">
             <div class="spec-label">Rotor Control</div>
             <div class="spec-value">Solid 5-Blade CVPM</div>
-            <div class="spec-note">15°–38° collective pitch · counter-rotating</div>
+            <div class="spec-note">Collective variable pitch · counter-rotating</div>
           </div>
           <div class="spec-cell">
             <div class="spec-label">Demonstrator / Scale</div>
@@ -288,6 +286,13 @@
             </div>
 
             <div class="vp-hud-top">
+              <div class="vp-dims-box" aria-label="Jetayu 35 kg MK5 Airframe Dimensions">
+                <span class="dim-item"><span class="dim-k">MK5</span></span>
+                <span class="dim-sep" aria-hidden="true"></span>
+                <span class="dim-item"><span class="dim-k">SPAN</span><span class="dim-v">3.5m</span></span>
+                <span class="dim-sep" aria-hidden="true"></span>
+                <span class="dim-item"><span class="dim-k">LEN</span><span class="dim-v">3.0m</span></span>
+              </div>
               <div class="vp-camera-bar" role="group" aria-label="Camera Presets">
                 <button type="button" class="cam-pill active" data-cam-preset="hero">3/4 Hangar</button>
                 <button type="button" class="cam-pill" data-cam-preset="pod">Duct Close-Up</button>
@@ -298,6 +303,10 @@
             </div>
 
             <div id="jetayu-canvas-wrap" aria-label="Interactive 3D Jetayu aircraft viewer"></div>
+
+            <button type="button" id="btn-mobile-orbit" class="mobile-orbit-btn" aria-pressed="false">
+              Enable 3D Orbit
+            </button>
 
             <div class="vp-hud-bottom">
               <div class="interaction-hint">
@@ -317,19 +326,19 @@
               <div class="mode-grid">
                 <button type="button" class="mode-btn active" data-flight-mode="0">
                   <span class="m-title">01 · Cruise</span>
-                  <span class="m-sub">0° Tilt · 30° Pitch</span>
+                  <span class="m-sub">0° Tilt · +26° Pitch</span>
                 </button>
                 <button type="button" class="mode-btn" data-flight-mode="1">
                   <span class="m-title">02 · Transition</span>
-                  <span class="m-sub">-45° Tilt · 22° Pitch</span>
+                  <span class="m-sub">-45° Tilt · +12° Pitch</span>
                 </button>
                 <button type="button" class="mode-btn" data-flight-mode="2">
                   <span class="m-title">03 · VTOL Hover</span>
-                  <span class="m-sub">-90° Tilt · 15° Pitch</span>
+                  <span class="m-sub">-90° Tilt · 0° Pitch</span>
                 </button>
                 <button type="button" class="mode-btn" data-flight-mode="3">
                   <span class="m-title">04 · Regen Glide</span>
-                  <span class="m-sub">0° Tilt · 38° Pitch</span>
+                  <span class="m-sub">0° Tilt · -5° Pitch</span>
                 </button>
               </div>
             </div>
@@ -347,35 +356,52 @@
             <div class="slider-row">
               <div class="slider-header">
                 <label for="blade-pitch-slider" class="lbl">Solid CVPM Collective Pitch</label>
-                <span id="val-blade-pitch" class="val">30.0°</span>
+                <span id="val-blade-pitch" class="val">+26.0°</span>
               </div>
-              <input id="blade-pitch-slider" class="eng-slider" type="range" min="15" max="38" step="1" value="30">
+              <input id="blade-pitch-slider" class="eng-slider" type="range" min="-5" max="26" step="1" value="26">
               <div class="blade-preset-row">
-                <button type="button" class="pitch-chip" data-pitch-deg="15">15° Lift</button>
-                <button type="button" class="pitch-chip" data-pitch-deg="22">22° Trans</button>
-                <button type="button" class="pitch-chip active" data-pitch-deg="30">30° Cruise</button>
-                <button type="button" class="pitch-chip" data-pitch-deg="38">38° Regen</button>
+                <button type="button" class="pitch-chip" data-pitch-deg="-5">-5° Regen</button>
+                <button type="button" class="pitch-chip" data-pitch-deg="0">0° Hover</button>
+                <button type="button" class="pitch-chip" data-pitch-deg="12">+12° Trans</button>
+                <button type="button" class="pitch-chip active" data-pitch-deg="26">+26° Cruise</button>
               </div>
             </div>
 
-            <!-- Live Tabular Telemetry -->
+            <!-- Operating Altitude ISA Atmospheric Physics Slider -->
+            <div class="slider-row">
+              <div class="slider-header">
+                <label for="altitude-slider" class="lbl">Operating Altitude (ISA Physics)</label>
+                <span id="val-altitude" class="val">0 ft · 1.225 kg/m³</span>
+              </div>
+              <input id="altitude-slider" class="eng-slider" type="range" min="0" max="18000" step="500" value="0">
+            </div>
+
+            <!-- Live Coupled Physics Telemetry -->
             <div>
               <div class="panel-block-title">
                 <span>Live Envelope Telemetry</span>
-                <span>35 KG TESTBED</span>
+                <span id="telem-mode-badge">35 KG MK5 · PÃ1 V5.11 CFD</span>
               </div>
-              <div class="telemetry-grid">
+              <div class="telemetry-grid telemetry-grid-3">
                 <div class="telem-box">
                   <div class="telem-k">Pod Tilt</div>
                   <div id="telem-tilt" class="telem-v">0°</div>
                 </div>
                 <div class="telem-box">
                   <div class="telem-k">Blade Pitch</div>
-                  <div id="telem-pitch" class="telem-v">30°</div>
+                  <div id="telem-pitch" class="telem-v">+26°</div>
                 </div>
                 <div class="telem-box">
                   <div class="telem-k">Est. Airspeed</div>
-                  <div id="telem-airspeed" class="telem-v">95 km/h</div>
+                  <div id="telem-airspeed" class="telem-v">115 km/h</div>
+                </div>
+                <div class="telem-box">
+                  <div class="telem-k">Est. Power</div>
+                  <div id="telem-power" class="telem-v">2.2 kW</div>
+                </div>
+                <div class="telem-box">
+                  <div class="telem-k">Air Density</div>
+                  <div id="telem-rho" class="telem-v">1.225 kg/m³</div>
                 </div>
                 <div class="telem-box">
                   <div class="telem-k">Flight Regime</div>
@@ -467,33 +493,6 @@
           <p class="section-desc">
             Our aerodynamics and Pã1 vectored propulsion are validated on the <strong>35 kg MK4/MK5 flight demonstrator</strong> and engineered to scale cleanly into the <strong>150 kg payload production logistics platform</strong> for extreme-environment deployment.
           </p>
-        </div>
-
-        <!-- Clear Demonstrator -> Production Scaling Strip -->
-        <div class="roadmap-banner">
-          <div class="tier-card active-tier">
-            <span class="tier-tag">ACTIVE HARDWARE · FLIGHT DEMONSTRATOR</span>
-            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; text-transform:uppercase; color:#ffffff;">Jetayu MK4 / MK5 Subscale Testbed</h3>
-            <p style="font-size:0.86rem; color:var(--text-secondary);">Full-featured carbon-fiber demonstrator validating Pã1 ducted Coanda propulsion, solid CVPM blade pitch actuation, and autonomous VTOL-to-cruise transition dynamics.</p>
-            <div class="tier-specs">
-              <span><strong>35 kg</strong> MTOW</span>
-              <span><strong>4× Ø460 mm</strong> Rotors</span>
-              <span><strong>~95 km/h</strong> Cruise</span>
-              <span><strong>~5 kW</strong> Hover Power</span>
-            </div>
-          </div>
-
-          <div class="tier-card">
-            <span class="tier-tag">PRODUCTION TARGET · HEAVY LOGISTICS</span>
-            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; text-transform:uppercase; color:#ffffff;">Jetayu Heavy-Lift Utility Architecture</h3>
-            <p style="font-size:0.86rem; color:var(--text-secondary);">Scaled autonomous cargo eVTOL designed for Himalayan high-altitude resupply, offshore energy logistics, and rapid disaster-zone precision delivery.</p>
-            <div class="tier-specs">
-              <span><strong>150 kg</strong> Target Payload</span>
-              <span><strong>18,000 ft</strong> Service Ceiling</span>
-              <span><strong>-40°C</strong> Cold-Soak Envelope</span>
-              <span><strong>Hybrid</strong> APU Extended Range</span>
-            </div>
-          </div>
         </div>
 
         <!-- 5 Core Operational Indian Mission Profiles with 6-DOF Physics Blender Cycles VFX -->
@@ -624,6 +623,104 @@
             </div>
           </article>
         </div>
+
+        <!-- Demonstrator -> Production Scaling Strip (Placed After Missions) -->
+        <div class="roadmap-banner" style="margin-top:28px; margin-bottom:0;">
+          <div class="tier-card active-tier">
+            <span class="tier-tag">ACTIVE HARDWARE · FLIGHT DEMONSTRATOR</span>
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; text-transform:uppercase; color:#ffffff;">Jetayu MK4 / MK5 Subscale Testbed</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary);">Full-featured carbon-fiber demonstrator validating Pã1 ducted Coanda propulsion, solid CVPM blade pitch actuation, and autonomous VTOL-to-cruise transition dynamics.</p>
+            <div class="tier-specs">
+              <span><strong>35 kg</strong> MTOW</span>
+              <span><strong>115 km/h</strong> Cruise (32 m/s)</span>
+              <span><strong>9.6 kW</strong> 4-Pod Hover (V5.11)</span>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <span class="tier-tag">PRODUCTION TARGET · HEAVY LOGISTICS</span>
+            <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; text-transform:uppercase; color:#ffffff;">Jetayu Heavy-Lift Utility Architecture</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary);">Scaled autonomous cargo eVTOL designed for Himalayan high-altitude resupply, offshore energy logistics, and rapid disaster-zone precision delivery.</p>
+            <div class="tier-specs">
+              <span><strong>150 kg</strong> Target Payload</span>
+              <span><strong>18,000 ft</strong> Service Ceiling</span>
+              <span><strong>Hybrid</strong> APU Extended Range</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Mission Envelope Estimator (150 kg Production Architecture) -->
+        <div class="eng-card estimator-card estimator-wide" style="margin-top:24px;">
+          <div class="estimator-col-inputs">
+            <div class="panel-block-title" style="margin-bottom:12px;">
+              <span>Mission Envelope Estimator</span>
+              <span>150 KG HYBRID MODEL</span>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:18px;">
+              Adjust payload, operating altitude, and ambient temperature to model density-altitude impact on estimated hybrid range and battery/APU reserve.
+            </p>
+
+            <div class="slider-row" style="margin-bottom:14px;">
+              <div class="slider-header">
+                <label for="est-payload" class="lbl">Payload Mass</label>
+                <span id="est-payload-val" class="val">85 kg</span>
+              </div>
+              <input id="est-payload" class="eng-slider" type="range" min="0" max="150" step="5" value="85">
+            </div>
+
+            <div class="slider-row" style="margin-bottom:14px;">
+              <div class="slider-header">
+                <label for="est-alt" class="lbl">Operating Altitude</label>
+                <span id="est-alt-val" class="val">10,000 ft</span>
+              </div>
+              <input id="est-alt" class="eng-slider" type="range" min="0" max="18000" step="500" value="10000">
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-header">
+                <label for="est-temp" class="lbl">Ambient Temperature</label>
+                <span id="est-temp-val" class="val">+15 °C</span>
+              </div>
+              <input id="est-temp" class="eng-slider" type="range" min="-20" max="50" step="1" value="15">
+            </div>
+          </div>
+
+          <div class="estimator-col-outputs">
+            <div class="telemetry-grid">
+              <div class="telem-box">
+                <div class="telem-k">Est. Hybrid Range</div>
+                <div id="est-out-range" class="telem-v" style="color:var(--accent-cyan);">248 km</div>
+              </div>
+              <div class="telem-box">
+                <div class="telem-k">Est. Endurance</div>
+                <div id="est-out-endurance" class="telem-v">112 min</div>
+              </div>
+              <div class="telem-box">
+                <div class="telem-k">Density Altitude</div>
+                <div id="est-out-da" class="telem-v">12,340 ft</div>
+              </div>
+              <div class="telem-box">
+                <div class="telem-k">APU + Pack Reserve</div>
+                <div id="est-out-reserve" class="telem-v">24%</div>
+              </div>
+            </div>
+
+            <div class="lift-split" style="margin-top:16px;">
+              <div class="lift-legend">
+                <span id="est-bar-cruise-lbl">Cruise Energy: 62%</span>
+                <span id="est-bar-res-lbl">VTOL + Reserve: 38%</span>
+              </div>
+              <div class="lift-bar" role="presentation">
+                <div id="est-bar-cruise" class="lift-wing" style="width:62%;"></div>
+                <div id="est-bar-res" class="lift-rotor" style="width:38%;"></div>
+              </div>
+            </div>
+
+            <p class="estimator-footnote">
+              Parametric energy balance anchored to Pã1 V5.11 Coanda-ON CFD (3.64 g/W hover, 32 m/s cruise) · 450 kg MTOW hybrid model.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -684,6 +781,10 @@
                 <div class="reg-v">14 May 2026</div>
               </div>
               <div class="reg-row">
+                <div class="reg-k">Incubation</div>
+                <div class="reg-v">Dayananda Sagar College of Engineering (DSCE), Bengaluru</div>
+              </div>
+              <div class="reg-row">
                 <div class="reg-k">Headquarters</div>
                 <div class="reg-v">Bengaluru, Karnataka, India</div>
               </div>
@@ -736,7 +837,7 @@
                 <select id="inq-topic" name="topic" class="eng-input" style="width:100%;">
                   <option value="Investor / Strategic Partnership">Investor / Strategic Partnership</option>
                   <option value="Defense / Logistics Evaluation">Defense / Logistics Evaluation</option>
-                  <option value="Technical Vault Clearance">Request Telemetry Vault Clearance</option>
+                  <option value="Technical Dossier Request">Technical Dossier Request</option>
                   <option value="JC Arena Collaboration">JC Arena Collaboration</option>
                 </select>
               </div>
@@ -762,8 +863,8 @@
         <span style="font-family:var(--font-aero); font-size:0.65rem; letter-spacing:0.22em; color:#e2e8f0;">AEROSPACE</span>
       </div>
       <div class="footer-meta">
-        <span>HQ: BENGALURU, INDIA // PRANAV@JCAEROSPACE.IN</span>
-        <span>&copy; 2026 JC AEROSPACE PRIVATE LIMITED.</span>
+        <span>INCUBATED AT DSCE, BENGALURU // PRANAV@JCAEROSPACE.IN</span>
+        <button type="button" class="secret-vault-text" onclick="openVaultModal()" aria-label="2026 JC Aerospace Private Limited">&copy; 2026 JC AEROSPACE PRIVATE LIMITED.</button>
       </div>
     </div>
   </footer>
@@ -861,11 +962,11 @@
             <div class="dims-bar" style="margin-top:4px;">
               <div class="dim-item">
                 <span class="dk">Pod Architecture</span>
-                <span class="dv">4× Ø651 mm Pã1</span>
+                <span class="dv">4× Pã1 Ducted Pods</span>
               </div>
               <div class="dim-item">
-                <span class="dk">Rotor Diameter</span>
-                <span class="dv">Ø460 mm (5-Blade)</span>
+                <span class="dk">Rotor Configuration</span>
+                <span class="dv">5-Blade Solid CVPM</span>
               </div>
               <div class="dim-item">
                 <span class="dk">Thrust Datum</span>
@@ -910,7 +1011,7 @@
             </div>
             <div class="sub-copy">
               <h3>Pã1 Ducted Propulsion Pods</h3>
-              <p>Shrouded Ø651 mm carbon nacelles combining 5-blade rotor thrust with Coanda fluidic entrainment and 6-vane stator flow straightening for superior hover disk efficiency and reduced acoustic radiation.</p>
+              <p>Shrouded Pã1 carbon nacelles combining 5-blade rotor thrust with Coanda fluidic entrainment and 6-vane stator flow straightening for superior hover disk efficiency and reduced acoustic radiation.</p>
             </div>
           </div>
 
@@ -970,7 +1071,7 @@
   </div>
 
   <script src="assets/js/media-config.js?v=7"></script>
-  <script src="assets/js/main.js?v=9" defer></script>
-  <script type="module" src="assets/js/jetayu-3d.js?v=9"></script>
+  <script src="assets/js/main.js?v=13" defer></script>
+  <script type="module" src="assets/js/jetayu-3d.js?v=13"></script>
 </body>
 </html>

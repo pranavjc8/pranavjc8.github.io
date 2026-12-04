@@ -73,7 +73,7 @@ const HERO_PLAYLIST = [
     chapters: [
       { t: 0.0,  code: '01 / AIRFRAME',   label: '2×2 Twill Carbon Nose Spear & Stealth Fairing' },
       { t: 1.7,  code: '02 / INTAKE',     label: '5-Bay Ventral Chin Intake Airflow Ingestion' },
-      { t: 3.8,  code: '03 / PROPULSION', label: 'Pã1 Ø651 mm Ducted Coanda Nacelle Intake' },
+      { t: 3.8,  code: '03 / PROPULSION', label: 'Pã1 Ducted Coanda Nacelle Intake' },
       { t: 5.7,  code: '04 / CVPM ROTOR', label: 'Solid 5-Blade Collective Pitch Actuation (15° ↔ 30°)' },
       { t: 8.2,  code: '05 / STRUCTURE',  label: 'Carbon Spine, Crescent Winglets & Aviation Strobes' },
       { t: 11.4, code: '06 / AFT CORE',   label: '34° Cant V-Tail & Dark Titanium Thermal Louvers' },
@@ -498,4 +498,223 @@ document.addEventListener('DOMContentLoaded', () => {
   initMissionVideos();
   initSubsystems();
   initInquiryForm();
+  initMissionEstimator();
 });
+
+// 5. Interactive Mission Envelope Estimator (150 kg Hybrid-eVTOL First-Principles Energy Balance)
+// Anchored to Pã1 V5.11 Coanda-ON CFD (3.644 g/W hover @ 1.090 kg/m³, 32 m/s cruise) scaled to 450 kg MTOW hybrid class.
+function initMissionEstimator() {
+  const sPay = document.getElementById('est-payload');
+  const sAlt = document.getElementById('est-alt');
+  const sTmp = document.getElementById('est-temp');
+  if (!sPay || !sAlt || !sTmp) return;
+
+  const setTxt = (id, v) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = v;
+  };
+
+  const recalc = () => {
+    const payloadKg = Number(sPay.value);
+    const altFt = Number(sAlt.value);
+    const tempC = Number(sTmp.value);
+
+    // ISA standard temperature at pressure altitude: T_isa = 15 - 1.98 * (altFt / 1000)
+    const isaTempC = 15.0 - 1.98 * (altFt / 1000);
+    const isaDev = tempC - isaTempC;
+    const densityAltFt = Math.max(0, Math.round(altFt + 120 * isaDev));
+
+    // Relative air density sigma at density altitude
+    const hM = densityAltFt * 0.3048;
+    const sigma = Math.pow(Math.max(0.18, 1 - 2.25577e-5 * hM), 4.25588);
+
+    // First-principles hybrid energy balance (300 kg OEW+fuel+pack + 0..150 kg payload = 300..450 kg MTOW)
+    // Total usable hybrid electrical energy: 72 kWh (~20 kg fuel @ 26% APU eta = 62 kWh + 10 kWh 16S buffer pack)
+    const mtowKg = 300 + payloadKg;
+    const totalEnergyKwh = 72.0;
+    const reserveFraction = 0.20; // 20% statutory + thermal safety reserve (14.4 kWh)
+    const reserveKwh = totalEnergyKwh * reserveFraction;
+
+    // VTOL takeoff + landing (6 min = 0.10 hr total hover/transition) using scaled V5.11 Coanda-ON efficiency
+    // V5.11 35 kg datum = 3.64 g/W @ 1.09 kg/m³ -> scaled disk loading = 3.45..3.25 g/W at SL
+    const hoverEffGPerW = (3.45 - (payloadKg / 150) * 0.20) * Math.sqrt(sigma);
+    const hoverPowerKw = (mtowKg * 1000) / Math.max(1.6, hoverEffGPerW) / 1000;
+    const vtolEnergyKwh = hoverPowerKw * 0.10; // 6 min VTOL + transition
+
+    // Fixed-wing cruise (L/D = 10.5, total propulsive efficiency η = 0.72, V_eas = 130 km/h = 36.11 m/s)
+    const lOverD = 10.5;
+    const etaPropTotal = 0.72;
+    const vEasMs = 36.11;
+    const vTasMs = vEasMs / Math.sqrt(sigma);
+    const dragN = (mtowKg * 9.81) / lOverD;
+    const cruisePowerKw = (dragN * vTasMs) / etaPropTotal / 1000;
+
+    const cruiseEnergyKwh = Math.max(8.0, totalEnergyKwh - reserveKwh - vtolEnergyKwh);
+    const cruiseHrs = cruiseEnergyKwh / cruisePowerKw;
+    const enduranceMin = Math.round(cruiseHrs * 60 + 6);
+    // Block speed ~90% of TAS accounting for climb/descent & transition segments
+    const blockKmh = vTasMs * 3.6 * 0.90;
+    const estRangeKm = Math.round(cruiseHrs * blockKmh);
+
+    const vtolPlusResPct = Math.min(58, Math.max(24, Math.round(((vtolEnergyKwh + reserveKwh) / totalEnergyKwh) * 100)));
+    const cruisePct = 100 - vtolPlusResPct;
+    const apuPackReservePct = Math.max(15, Math.min(28, Math.round((reserveKwh / totalEnergyKwh) * 100 + (1 - payloadKg / 150) * 4)));
+
+    setTxt('est-payload-val', `${payloadKg} kg`);
+    setTxt('est-alt-val', `${altFt.toLocaleString()} ft`);
+    setTxt('est-temp-val', `${tempC >= 0 ? '+' : ''}${tempC} °C`);
+    setTxt('est-out-range', `${estRangeKm} km`);
+    setTxt('est-out-endurance', `${enduranceMin} min`);
+    setTxt('est-out-da', `${densityAltFt.toLocaleString()} ft`);
+    setTxt('est-out-reserve', `${apuPackReservePct}%`);
+    setTxt('est-bar-cruise-lbl', `Cruise Energy: ${cruisePct}%`);
+    setTxt('est-bar-res-lbl', `VTOL + Reserve: ${vtolPlusResPct}%`);
+
+    const bCruise = document.getElementById('est-bar-cruise');
+    const bRes = document.getElementById('est-bar-res');
+    if (bCruise) bCruise.style.width = `${cruisePct}%`;
+    if (bRes) bRes.style.width = `${vtolPlusResPct}%`;
+  };
+
+  sPay.addEventListener('input', recalc);
+  sAlt.addEventListener('input', recalc);
+  sTmp.addEventListener('input', recalc);
+  recalc();
+}
+
+// 6. 35 kg MK4/MK5 Transition Telemetry Replay Graph (HiDPI HTML5 Canvas)
+function initTelemetryReplayChart() {
+  const canvas = document.getElementById('transition-telemetry-canvas');
+  const slider = document.getElementById('chart-time-slider');
+  const playBtn = document.getElementById('btn-chart-play');
+  if (!canvas || !slider) return;
+
+  const ctx = canvas.getContext('2d');
+  const smooth = (t) => {
+    const c = Math.max(0, Math.min(1, t));
+    return c * c * (3 - 2 * c);
+  };
+
+  // Sample realistic 16.0 s VTOL Hover (-90°) -> Transition (-45°) -> Fixed-Wing Cruise (0°) telemetry
+  const sampleAt = (sec) => {
+    const uTrans = smooth((sec - 4.5) / 6.5); // transition window 4.5s -> 11.0s
+    const tiltDeg = -90 * (1 - uTrans);
+    const powerKw = 5.15 * (1 - uTrans) + 1.85 * uTrans + 0.14 * Math.sin(sec * 1.9) * (1 - 0.6 * uTrans);
+    const busVolt = 59.4 + 3.4 * uTrans - 0.18 * Math.sin(sec * 1.4);
+    const rpm = Math.round(6200 * (1 - 0.42 * uTrans) + 85 * Math.sin(sec * 3.1));
+    return { tiltDeg, powerKw, busVolt, rpm };
+  };
+
+  let curT = 8.0;
+  let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (playBtn) playBtn.textContent = playing ? 'Pause' : 'Play';
+
+  const setTxt = (id, v) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = v;
+  };
+
+  const draw = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = canvas.clientWidth || 560;
+    const cssH = 220;
+    if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const padL = 12, padR = 12, padT = 16, padB = 22;
+    const w = cssW - padL - padR;
+    const h = cssH - padT - padB;
+
+    ctx.clearRect(0, 0, cssW, cssH);
+    ctx.fillStyle = '#04060a';
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    // Subtle aerospace horizontal gridlines
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 4; g++) {
+      const y = padT + (h * g) / 4;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(padL + w, y);
+      ctx.stroke();
+    }
+
+    // Phase markers (VTOL | TRANSITION | CRUISE)
+    ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
+    ctx.font = '600 9px "JetBrains Mono", monospace';
+    ctx.fillText('VTOL HOVER', padL + 6, cssH - 7);
+    ctx.fillText('VECTOR TRANSITION', padL + w * 0.34, cssH - 7);
+    ctx.fillText('FIXED-WING CRUISE', padL + w * 0.72, cssH - 7);
+
+    const plotSeries = (color, fn) => {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= 160; i++) {
+        const s = i / 10;
+        const x = padL + (s / 16) * w;
+        const norm = Math.max(0, Math.min(1, fn(sampleAt(s))));
+        const y = padT + h * (1 - norm);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    };
+
+    plotSeries('#38bdf8', (d) => (d.tiltDeg + 90) / 90);
+    plotSeries('#f59e0b', (d) => (d.powerKw - 1.0) / 5.0);
+    plotSeries('#34d399', (d) => (d.busVolt - 58.0) / 6.0);
+    plotSeries('#a78bfa', (d) => (d.rpm - 3000) / 3800);
+
+    // Active playhead vertical crosshair
+    const px = padL + (curT / 16) * w;
+    ctx.strokeStyle = 'rgba(248, 250, 252, 0.75)';
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(px, padT);
+    ctx.lineTo(px, padT + h);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const cur = sampleAt(curT);
+    setTxt('chart-time-val', `${curT.toFixed(1)}s`);
+    setTxt('ch-tilt', `${Math.round(cur.tiltDeg)}°`);
+    setTxt('ch-pwr', `${cur.powerKw.toFixed(1)} kW`);
+    setTxt('ch-volt', `${cur.busVolt.toFixed(1)} V`);
+    setTxt('ch-rpm', cur.rpm.toLocaleString());
+  };
+
+  slider.addEventListener('input', () => {
+    curT = Number(slider.value) / 10;
+    playing = false;
+    if (playBtn) playBtn.textContent = 'Play';
+    draw();
+  });
+
+  if (playBtn) {
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.textContent = playing ? 'Pause' : 'Play';
+    });
+  }
+
+  let lastTs = performance.now();
+  const tick = (now) => {
+    const dt = Math.min(0.08, (now - lastTs) / 1000);
+    lastTs = now;
+    if (playing) {
+      curT = (curT + dt * 1.25) % 16.0;
+      slider.value = String(Math.round(curT * 10));
+      draw();
+    }
+    requestAnimationFrame(tick);
+  };
+
+  window.addEventListener('resize', draw);
+  draw();
+  requestAnimationFrame(tick);
+}
