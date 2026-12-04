@@ -74,7 +74,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=27">
+  <link rel="stylesheet" href="assets/css/style.css?v=28">
 
   <!-- Three.js ES Module Import Map -->
   <script type="importmap">
@@ -167,13 +167,9 @@
             </h1>
           </div>
 
-          <div>
-            <p class="hero-summary">
-              Engineered in Bengaluru by <strong>JC Aerospace Private Limited</strong> (incubated at <strong>Dayananda Sagar College of Engineering, DSCE</strong>), Jetayu combines four counter-rotating Pã1 ducted propulsion pods, solid collective-pitch rotors, and swept fixed-wing aerodynamics to transition seamlessly from vertical takeoff to high-efficiency forward cruise.
-            </p>
+          <div style="display:flex; justify-content:flex-end; align-items:flex-end;">
             <div class="hero-cta-row">
               <a href="#flight-lab" class="btn btn-primary" data-launch-3d>Launch 3D Flight Lab ↓</a>
-              <a href="#contact" class="btn btn-outline">Request Technical Dossier</a>
             </div>
           </div>
         </div>
@@ -272,6 +268,9 @@
             FLIGHT PROFILE // JETAYU
           </div>
           <h2 class="section-title">Interactive 3D Flight Control</h2>
+          <p class="section-desc">
+            Jetayu combines four counter-rotating Pã1 ducted propulsion pods, solid collective-pitch rotors, and swept fixed-wing aerodynamics to transition seamlessly from vertical takeoff to high-efficiency forward cruise.
+          </p>
         </div>
 
         <!-- Interactive 3D Flight Profile Lab -->
@@ -287,7 +286,7 @@
 
             <div class="vp-hud-top">
               <div class="vp-camera-bar" role="group" aria-label="Camera Presets">
-                <button type="button" class="cam-pill active" data-cam-preset="hero">3/4 Hangar</button>
+                <button type="button" class="cam-pill active" data-cam-preset="hero">Hangar</button>
                 <button type="button" class="cam-pill" data-cam-preset="pod">Duct Close-Up</button>
                 <button type="button" class="cam-pill" data-cam-preset="top">Top Plan</button>
                 <button type="button" class="cam-pill" data-cam-preset="side">Side Profile</button>
@@ -372,59 +371,6 @@
               </div>
             </div>
           </aside>
-        </div>
-
-        <!-- Engineering Trade-off Comparison Matrix -->
-        <div class="matrix-grid">
-          <div class="matrix-col">
-            <h3 class="matrix-heading" style="color:var(--text-secondary);">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
-              Conventional Multi-Rotor Limitations
-            </h3>
-            <div class="matrix-list">
-              <div class="matrix-item">
-                <h4>Energy &amp; Endurance Ceiling</h4>
-                <p>Pure battery quadcopters suffer severe range and hover-power penalties under heavy payloads and high-altitude thin air.</p>
-              </div>
-              <div class="matrix-item">
-                <h4>Exposed Rotor &amp; FOD Vulnerability</h4>
-                <p>Unshrouded propellers present personnel hazards during tactical loading and high susceptibility to debris strikes.</p>
-              </div>
-              <div class="matrix-item">
-                <h4>High Acoustic Signature</h4>
-                <p>Open blade-tip vortices radiate intense tonal noise, compromising low-observable defense and urban utility operations.</p>
-              </div>
-              <div class="matrix-item">
-                <h4>Aerodynamic Cruise Drag</h4>
-                <p>Multi-rotors fight parasite drag without fixed wings, burning continuous lift energy throughout forward flight.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="matrix-col highlight">
-            <h3 class="matrix-heading" style="color:var(--accent-cyan);">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              Jetayu Engineering Innovations
-            </h3>
-            <div class="matrix-list">
-              <div class="matrix-item">
-                <h4>APU &amp; Windmill Regeneration</h4>
-                <p>Hybrid power architecture with in-flight kinetic energy regeneration during cruise and descent phases maximizes endurance.</p>
-              </div>
-              <div class="matrix-item">
-                <h4>Ducted Pã1 Propulsion Redundancy</h4>
-                <p>Four shrouded Coanda-augmented pods with combined electric and fluidic redundancy protect rotors and survive contested missions.</p>
-              </div>
-              <div class="matrix-item">
-                <h4>Aero-Acoustic Suppression</h4>
-                <p>Internal ducted shrouds, acoustic liners, and solid variable-pitch 5-blade rotors suppress tip vortices and tonal noise.</p>
-              </div>
-              <div class="matrix-item">
-                <h4>Vectored Wing-Borne Transition</h4>
-                <p>Staggered rotary wing-arms vector smoothly from -90° VTOL hover into clean 0° fixed-wing cruise for long-range efficiency.</p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -671,6 +617,80 @@
             </p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         EXPANDABLE COMPARISON — CONVENTIONAL MULTI-ROTOR VS JETAYU
+         =================================================================== -->
+    <section id="comparison" class="section-block" style="padding:36px 0;">
+      <div class="container">
+        <details class="compare-accordion">
+          <summary class="compare-toggle">
+            <div class="compare-toggle-copy">
+              <span class="compare-kicker">ARCHITECTURE COMPARISON // TRADE-OFF MATRIX</span>
+              <span class="compare-title">Conventional Multi-Rotor vs. Jetayu Hybrid-eVTOL</span>
+            </div>
+            <span class="compare-pill">
+              <span class="lbl-closed">Expand Difference +</span>
+              <span class="lbl-open">Collapse −</span>
+            </span>
+          </summary>
+
+          <div class="compare-body">
+            <div class="matrix-grid">
+              <div class="matrix-col">
+                <h3 class="matrix-heading" style="color:var(--text-secondary);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                  Conventional Multi-Rotor Limitations
+                </h3>
+                <div class="matrix-list">
+                  <div class="matrix-item">
+                    <h4>Energy &amp; Endurance Ceiling</h4>
+                    <p>Pure battery quadcopters suffer severe range and hover-power penalties under heavy payloads and high-altitude thin air.</p>
+                  </div>
+                  <div class="matrix-item">
+                    <h4>Exposed Rotor &amp; FOD Vulnerability</h4>
+                    <p>Unshrouded propellers present personnel hazards during tactical loading and high susceptibility to debris strikes.</p>
+                  </div>
+                  <div class="matrix-item">
+                    <h4>High Acoustic Signature</h4>
+                    <p>Open blade-tip vortices radiate intense tonal noise, compromising low-observable defense and urban utility operations.</p>
+                  </div>
+                  <div class="matrix-item">
+                    <h4>Aerodynamic Cruise Drag</h4>
+                    <p>Multi-rotors fight parasite drag without fixed wings, burning continuous lift energy throughout forward flight.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="matrix-col highlight">
+                <h3 class="matrix-heading" style="color:var(--accent-cyan);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  Jetayu Engineering Innovations
+                </h3>
+                <div class="matrix-list">
+                  <div class="matrix-item">
+                    <h4>APU &amp; Windmill Regeneration</h4>
+                    <p>Hybrid power architecture with in-flight kinetic energy regeneration during cruise and descent phases maximizes endurance.</p>
+                  </div>
+                  <div class="matrix-item">
+                    <h4>Ducted Pã1 Propulsion Redundancy</h4>
+                    <p>Four shrouded Coanda-augmented pods with combined electric and fluidic redundancy protect rotors and survive contested missions.</p>
+                  </div>
+                  <div class="matrix-item">
+                    <h4>Aero-Acoustic Suppression</h4>
+                    <p>Internal ducted shrouds, acoustic liners, and solid variable-pitch 5-blade rotors suppress tip vortices and tonal noise.</p>
+                  </div>
+                  <div class="matrix-item">
+                    <h4>Vectored Wing-Borne Transition</h4>
+                    <p>Staggered rotary wing-arms vector smoothly from -90° VTOL hover into clean 0° fixed-wing cruise for long-range efficiency.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 

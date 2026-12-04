@@ -1092,6 +1092,91 @@ button, input, textarea, select {
   line-height: 1.45;
 }
 
+/* Expandable Conventional Multi-Rotor vs Jetayu Comparison Accordion */
+.compare-accordion {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.compare-accordion:hover,
+.compare-accordion[open] {
+  border-color: rgba(56, 189, 248, 0.36);
+}
+
+.compare-toggle {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.compare-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.compare-toggle-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.compare-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.compare-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.2vw, 1.38rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.compare-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: rgba(56, 189, 248, 0.08);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.compare-toggle:hover .compare-pill {
+  background: rgba(56, 189, 248, 0.18);
+  color: #ffffff;
+}
+
+.compare-accordion .lbl-open { display: none; }
+.compare-accordion[open] .lbl-closed { display: none; }
+.compare-accordion[open] .lbl-open { display: inline; }
+
+.compare-body {
+  padding: 0 20px 22px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.compare-body .matrix-grid {
+  margin-top: 18px;
+}
+
 #jetayu-canvas-wrap:active {
   cursor: grabbing;
 }
