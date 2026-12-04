@@ -363,7 +363,10 @@ function initSubsystems() {
   });
 }
 
-// 4. Engineering Inquiry Form (Azure Functions API -> FormSubmit -> mailto fallback)
+// 4. Engineering Inquiry Form (Google Sheets CRM Apps Script -> mailto fallback)
+const JC_SHEETS_CRM_URL =
+  'https://script.google.com/macros/s/AKfycbxWpR-aT7UHlR2rstXgT2gcnyKB-LHblS1teJT6K8svfTvbjdLKYGtRYxHzxIkCu6Qh/exec';
+
 function initInquiryForm() {
   const form = document.getElementById('inquiry-form');
   const statusEl = document.getElementById('form-status');
@@ -387,22 +390,21 @@ function initInquiryForm() {
     const apiBase = window.JC_CONFIG && window.JC_CONFIG.API_BASE_URL;
     const endpoint = apiBase
       ? `${apiBase.replace(/\/+$/, '')}/api/inquiry`
-      : 'https://formsubmit.co/ajax/pranav@jcaerospace.in';
+      : JC_SHEETS_CRM_URL;
+
+    const isAppsScript = endpoint.includes('script.google.com');
 
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name,
-          email,
-          _subject: `[JC Aerospace Website] ${topic} — ${name}`,
-          topic,
-          message,
-        }),
+        redirect: 'follow',
+        headers: isAppsScript
+          ? { 'Content-Type': 'text/plain;charset=utf-8' }
+          : { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, email, topic, message }),
       });
-      if (res.ok) {
-        statusEl.textContent = 'Inquiry received. Our engineering team will respond shortly.';
+      if (res.ok || res.type === 'opaque') {
+        statusEl.textContent = 'Inquiry logged. Our engineering team will respond shortly.';
         form.reset();
         return;
       }

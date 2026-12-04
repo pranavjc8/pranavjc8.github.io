@@ -23,8 +23,8 @@ function doPost(e) {
     const topic = String(data.topic || 'Technical Briefing').trim();
     const message = String(data.message || '').trim();
 
-    // 1. Append lead row to private Google Sheet CRM
-    sheet.appendRow([timestamp, name, email, topic, message]);
+    // 1. Append lead row to private Google Sheet CRM (Timestamp | Name | Email | Type | Message | Status | Notes)
+    sheet.appendRow([timestamp, name, email, topic, message, 'New', '']);
 
     // 2. Notify JC Aerospace team immediately
     MailApp.sendEmail({
